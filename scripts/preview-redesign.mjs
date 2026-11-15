@@ -318,6 +318,7 @@ function pageFor(url) {
     } else if (url.pathname === "/login") {
         component = "Auth/Login";
         Object.assign(props, {
+            embeddedBrowser: url.searchParams.has("fb"),
             canResetPassword: !url.searchParams.has("noreset"),
             status: url.searchParams.has("status")
                 ? "Message de démonstration : votre mot de passe a été réinitialisé. Vous pouvez vous connecter."
@@ -325,6 +326,7 @@ function pageFor(url) {
         });
     } else if (url.pathname === "/register") {
         component = "Auth/Register";
+        props.embeddedBrowser = url.searchParams.has("fb");
     } else if (url.pathname === "/dashboard") {
         component = "Dashboard/Index";
         const populated = !empty;

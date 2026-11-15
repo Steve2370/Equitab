@@ -3,6 +3,7 @@
 namespace App\Features\Auth\Controllers;
 
 use App\Features\Auth\Services\AccountSession;
+use App\Features\Auth\Services\EmbeddedBrowser;
 use App\Features\Auth\Services\SocialAuthService;
 use App\Features\Market\Services\MarketPreference;
 use App\Http\Controllers\Controller;
@@ -29,6 +30,16 @@ class SocialAuthController extends Controller
      */
     public function redirect(string $provider): RedirectResponse
     {
+        // Google refuse OAuth dans les navigateurs intégrés (403 disallowed_useragent).
+        // On revient sur la page d'origine, qui explique quoi faire, au lieu
+        // d'envoyer le visiteur vers une erreur. Seules deux routes internes
+        // sont possibles : le Referer ne sert qu'à choisir entre elles.
+        if (EmbeddedBrowser::detect(request()->userAgent())) {
+            $from = parse_url((string) request()->headers->get('referer'), PHP_URL_PATH);
+
+            return redirect()->route($from === '/register' ? 'register' : 'login');
+        }
+
         // Explicit selection, never inferred from Google, IP address or locale.
         request()->session()->forget('registration_country');
         if (request()->filled('country')) {

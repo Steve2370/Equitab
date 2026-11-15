@@ -4,6 +4,7 @@ namespace App\Features\Auth\Controllers;
 
 use App\Features\Auth\Requests\LoginRequest;
 use App\Features\Auth\Services\AccountSession;
+use App\Features\Auth\Services\EmbeddedBrowser;
 use App\Features\Market\Services\MarketPreference;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
@@ -23,6 +24,7 @@ class AuthenticatedSessionController extends Controller
         return Inertia::render('Auth/Login', [
             'canResetPassword' => Route::has('password.request'),
             'status' => session('status'),
+            'embeddedBrowser' => EmbeddedBrowser::detect(request()->userAgent()),
         ]);
     }
 

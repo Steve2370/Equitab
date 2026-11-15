@@ -3,6 +3,7 @@
 namespace App\Features\Auth\Controllers;
 
 use App\Features\Auth\Services\AccountSession;
+use App\Features\Auth\Services\EmbeddedBrowser;
 use App\Http\Controllers\Controller;
 use App\Mail\WelcomeUser;
 use App\Models\User;
@@ -27,7 +28,9 @@ class RegisteredUserController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('Auth/Register');
+        return Inertia::render('Auth/Register', [
+            'embeddedBrowser' => EmbeddedBrowser::detect(request()->userAgent()),
+        ]);
     }
 
     /**
