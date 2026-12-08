@@ -82,11 +82,19 @@ return Application::configure(basePath: dirname(__DIR__))
             }
             if (
                 ! app()->environment(['local', 'testing'])
-                && in_array($response->getStatusCode(), [404, 500, 503])
+                && in_array($status = $response->getStatusCode(), [404, 500, 503])
             ) {
-                return Inertia::render('Error', ['status' => $response->getStatusCode()])
-                    ->toResponse($request)
-                    ->setStatusCode($response->getStatusCode());
+                try {
+                    return Inertia::render('Error', ['status' => $status])
+                        ->toResponse($request)
+                        ->setStatusCode($status);
+                } catch (Throwable $renderFailure) {
+                    // La page d'erreur ne doit jamais devenir une deuxième erreur (base de données
+                    // ou fichiers compilés indisponibles) : page de secours autonome, sans Vite ni requête.
+                    rescue(fn () => report($renderFailure), report: false);
+
+                    return response()->view('errors.fallback', ['status' => $status], $status);
+                }
             } elseif ($response->getStatusCode() === 419) {
                 return back()->with('error', 'La page a expiré, veuillez réessayer.');
             }

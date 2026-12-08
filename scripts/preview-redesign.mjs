@@ -555,6 +555,9 @@ function pageFor(url) {
             component = "Admin/Messages";
             Object.assign(props, { users: empty ? [] : adminUsers });
         }
+    } else if (url.pathname.startsWith("/erreur/")) {
+        component = "Error";
+        props.status = Number(url.pathname.split("/")[2]) || 500;
     } else if (url.pathname === "/charte") component = "Legal/Trust";
     else if (url.pathname === "/conditions") component = "Legal/Terms";
     else if (url.pathname === "/confidentialite") component = "Legal/Privacy";
