@@ -31,6 +31,10 @@
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <!-- Clé factice : plusieurs contrôleurs résolvent le client Stripe dès la
+             requête. Sans elle, ProfileTest et GroupApiLeakTest ne passaient que
+             si un test précédent avait laissé une clé dans l environnement. -->
+        <env name="STRIPE_SECRET" value="sk_test_phpunit_dummy_no_network"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
     </php>
 </phpunit>
