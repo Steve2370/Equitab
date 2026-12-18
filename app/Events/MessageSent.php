@@ -48,7 +48,7 @@ class MessageSent implements ShouldBroadcast
             'id' => $this->message->id,
             'body' => $this->message->body,
             'sender_id' => $this->message->sender_id,
-            'sender_name' => $this->message->sender->name,
+            'sender_name' => $this->message->sender->display_name,
             'created_at' => $this->message->created_at->format('H:i'),
         ];
     }

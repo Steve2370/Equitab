@@ -2,14 +2,13 @@
 
 namespace App\Features\Admin\Controllers;
 
+use App\Features\Auth\Services\AccountDeletionService;
 use App\Features\Payment\Services\BillingReconciliationService;
-use App\Features\Payment\Services\SubscriptionCancellationService;
 use App\Features\Reports\Services\CurrencyReportService;
 use App\Http\Controllers\Controller;
 use App\Mail\AdminMessage;
 use App\Models\Dispute;
 use App\Models\Group;
-use App\Models\GroupMember;
 use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -107,8 +106,8 @@ class AdminController extends Controller
                 'id' => $g->id,
                 'name' => $g->name,
                 'ownerName' => $g->owner->name ?? 'Utilisateur supprimé',
-                'ownerEmail' => $g->owner->email ?? '—',
-                'subscriptionName' => $g->subscription->name ?? '—',
+                'ownerEmail' => $g->owner->email ?? '-',
+                'subscriptionName' => $g->subscription->name ?? '-',
                 'status' => $g->status,
                 'visibility' => $g->visibility,
                 'membersCount' => $g->members_count,
@@ -122,7 +121,7 @@ class AdminController extends Controller
                 'members' => $g->members->map(fn ($m) => [
                     'id' => $m->user_id,
                     'name' => $m->user->name ?? 'Utilisateur supprimé',
-                    'email' => $m->user->email ?? '—',
+                    'email' => $m->user->email ?? '-',
                     'avatar' => $m->user->avatar ?? null,
                     'role' => $m->role,
                     'status' => $m->status,
@@ -142,9 +141,9 @@ class AdminController extends Controller
             ->through(fn ($p) => [
                 'id' => $p->id,
                 'userName' => $p->user->name ?? 'Utilisateur supprimé',
-                'userEmail' => $p->user->email ?? '—',
-                'groupName' => $p->group->name ?? '—',
-                'subscriptionName' => $p->group->subscription->name ?? '—',
+                'userEmail' => $p->user->email ?? '-',
+                'groupName' => $p->group->name ?? '-',
+                'subscriptionName' => $p->group->subscription->name ?? '-',
                 'amount' => $p->amount,
                 'equitabFee' => $p->platform_fee_amount,
                 'currency' => $p->currency,
@@ -167,7 +166,7 @@ class AdminController extends Controller
             ->through(fn ($d) => [
                 'id' => $d->id,
                 'userName' => $d->user?->name ?? 'Utilisateur supprimé',
-                'userEmail' => $d->user?->email ?? '—',
+                'userEmail' => $d->user?->email ?? '-',
                 'groupName' => $d->group?->name ?? 'Groupe supprimé',
                 'amount' => $d->payment?->amount,
                 'currency' => $d->payment?->currency,
@@ -252,36 +251,13 @@ class AdminController extends Controller
         return back()->with('success', "Message envoyé à {$users->count()} utilisateur(s).");
     }
 
-    public function deleteUser(User $user, SubscriptionCancellationService $cancellations): RedirectResponse
+    public function deleteUser(User $user, AccountDeletionService $deletion): RedirectResponse
     {
         if ($user->id === Auth::id()) {
             return back()->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
         }
         // Persist all intentions before remote calls; soft delete retains replay targets.
-        $members = DB::transaction(function () use ($user) {
-            $ownedIds = Group::withTrashed()->where('owner_id', $user->id)->pluck('id');
-            Group::withTrashed()->whereIn('id', $ownedIds)->update(['status' => 'closed']);
-            $members = GroupMember::where(fn ($query) => $query->where('user_id', $user->id)
-                ->orWhereIn('group_id', $ownedIds))->lockForUpdate()->get();
-            foreach ($members as $member) {
-                $member->update(['cancellation_requested_at' => $member->cancellation_requested_at ?? now()]);
-            }
-            $user->delete();
-
-            return $members;
-        });
-        $pending = 0;
-        foreach ($members as $member) {
-            try {
-                if (! $cancellations->request($member)) {
-                    $pending++;
-                }
-            } catch (\Throwable) {
-                $pending++;
-                Log::warning('Annulation après suppression de compte à reprendre.', ['member_id' => $member->id]);
-            }
-        }
-        if ($pending > 0) {
+        if ($deletion->delete($user) > 0) {
             return back()->with('error', 'Compte supprimé ; des annulations restent en attente et seront réessayées.');
         }
 

@@ -73,10 +73,14 @@ class GroupController extends Controller
             return response()->json(['message' => 'Ce groupe est en cours de traitement. Réessayez dans un instant.'], 503);
         }
 
+        // Sortie en liste blanche : le modèle brut contenait les identifiants
+        // déchiffrés et le jeton d'invitation.
         return response()->json([
             'message' => 'Groupe mis à jour.',
-            'group' => $updated,
-        ]);
+            'group' => new GroupResource($updated->load(['subscription', 'owner'])),
+            'inviteLink' => $updated->visibility === 'private' && $updated->invite_token
+                ? route('invite.show', $updated->invite_token) : null,
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function destroy(Request $request, Group $group): JsonResponse

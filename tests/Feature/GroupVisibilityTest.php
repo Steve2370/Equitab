@@ -65,7 +65,9 @@ class GroupVisibilityTest extends BillingTestCase
         DB::table('groups')->where('id', $group->id)->update(['visibility' => $mode]);
         $this->assertSame('private', $group->fresh()->visibility);
         $this->get('/invite/legacy-valid-synthetic')->assertOk();
-        $this->actingAs($group->owner, 'sanctum')->putJson('/api/groups/'.$group->id, ['visibility' => 'private'])->assertOk();
+        $this->actingAs($group->owner, 'sanctum')->putJson('/api/groups/'.$group->id, ['visibility' => 'private'])->assertOk()
+            ->assertJsonMissingPath('group.invite_token')->assertJsonMissingPath('group.credential_password')
+            ->assertJsonPath('inviteLink', route('invite.show', 'legacy-valid-synthetic'));
         $this->assertSame('legacy-valid-synthetic', $group->fresh()->invite_token);
         $group->update(['invite_token' => null]);
         $this->putJson('/api/groups/'.$group->id, ['visibility' => 'private'])->assertOk();

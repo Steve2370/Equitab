@@ -2,6 +2,7 @@
 
 namespace App\Features\Dashboard\Controllers;
 
+use App\Features\Auth\Services\AccountDeletionService;
 use App\Features\Group\Services\ServiceAccessDelivery;
 use App\Features\Payment\Services\OwnerCountrySettings;
 use App\Features\Payment\Services\OwnerOnboardingException;
@@ -221,6 +222,7 @@ class DashboardController extends Controller
                 'username' => $user->username,
                 'avatar' => $user->avatar,
                 'email' => $user->email,
+                'has_password' => $user->password !== null,
                 'timezone' => $user->timezone ?? 'America/Toronto',
                 'notif_member_joined' => $user->notif_member_joined ?? true,
                 'notif_payment_received' => $user->notif_payment_received ?? true,
@@ -269,7 +271,8 @@ class DashboardController extends Controller
         }
 
         $file = $request->file('avatar');
-        $filename = 'avatars/'.$user->id.'_'.time().'.'.$file->getClientOriginalExtension();
+        // Extension déduite du contenu validé, jamais du nom envoyé par le client.
+        $filename = 'avatars/'.$user->id.'_'.time().'.'.$file->extension();
 
         Storage::disk('r2')->put($filename, file_get_contents($file), 'public');
 
@@ -279,16 +282,26 @@ class DashboardController extends Controller
         return back()->with('success', 'Avatar mis à jour.');
     }
 
-    public function deleteAccount(Request $request): RedirectResponse
+    public function deleteAccount(Request $request, AccountDeletionService $deletion): RedirectResponse
     {
-        $request->validate([
-            'password' => ['required', 'current_password'],
-        ]);
-
         $user = $request->user();
-        Auth::logout();
-        $user->delete();
+        // Un compte créé avec Google n'a pas de mot de passe : il confirme en
+        // retapant son adresse courriel au lieu d'être bloqué pour toujours.
+        $request->validate($user->password
+            ? ['password' => ['required', 'current_password']]
+            : ['confirmation' => ['required', 'string', function (string $attribute, mixed $value, \Closure $fail) use ($user): void {
+                if (! is_string($value) || mb_strtolower(trim($value)) !== mb_strtolower($user->email)) {
+                    $fail('Saisissez exactement votre adresse courriel pour confirmer.');
+                }
+            }]]);
 
-        return redirect('/')->with('success', 'Votre compte a été supprimé.');
+        $pending = $deletion->delete($user);
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/')->with('success', $pending > 0
+            ? 'Votre compte a été supprimé. La résiliation de vos abonnements est en cours.'
+            : 'Votre compte a été supprimé et vos abonnements sont résiliés.');
     }
 }

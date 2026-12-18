@@ -11,6 +11,13 @@ use Illuminate\Validation\ValidationException;
 
 class GroupDraftData
 {
+    /**
+     * PostgreSQL tronque silencieusement un texte au premier octet nul
+     * (« Famille\0Tremblay » devient « Famille ») : on refuse les caractères
+     * de contrôle au lieu de publier un nom différent de celui saisi.
+     */
+    private const NO_CONTROL_CHARACTERS = 'not_regex:/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/';
+
     public const FIELDS = [
         'subscription_id', 'name', 'description', 'tier', 'max_members',
         'total_price', 'currency', 'split_type', 'visibility', 'renewal_date', 'auto_renew',
@@ -23,8 +30,8 @@ class GroupDraftData
 
         return [
             'subscription_id' => [$presence, 'integer', Rule::exists('subscriptions', 'id')->where('is_active', true)],
-            'name' => [$presence, 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:1000'],
+            'name' => [$presence, 'string', 'max:255', self::NO_CONTROL_CHARACTERS],
+            'description' => ['nullable', 'string', 'max:1000', self::NO_CONTROL_CHARACTERS],
             'tier' => [$presence, Rule::in(['standard', 'premium', 'famille'])],
             'max_members' => [$presence, 'integer', 'min:2', 'max:10'],
             'total_price' => [$presence, 'integer', 'min:'.($publishing ? 100 : 0), 'max:99999999'],
@@ -106,6 +113,7 @@ class GroupDraftData
             'boolean' => 'Choisissez oui ou non.',
             'date_format' => 'Indiquez une date valide.',
             'exists' => 'Ce service n’est plus disponible. Choisissez un service actif.',
+            'not_regex' => 'Retirez les caractères invisibles de ce texte.',
         ];
     }
 

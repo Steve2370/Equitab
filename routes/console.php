@@ -17,3 +17,6 @@ Schedule::command('equitab:generate-sitemap')->daily();
 // échoué silencieusement : réactive les membres réellement payés côté
 // Stripe mais restés bloqués "en attente" localement.
 Schedule::command('equitab:reconcile-payments')->everyFifteenMinutes();
+// Les jetons API expirent après 30 jours (config/sanctum.php) : on purge
+// ceux qui sont expirés depuis plus de deux jours.
+Schedule::command('sanctum:prune-expired --hours=48')->daily();

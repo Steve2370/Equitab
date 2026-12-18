@@ -694,6 +694,27 @@ Referrer-Policy: strict-origin-when-cross-origin
 X-XSS-Protection: 1; mode=block
 Strict-Transport-Security: max-age=31536000 (production)
 ```
+L'application ajoute elle-même `Content-Security-Policy: frame-ancestors 'self'`
+(`App\Http\Middleware\SecurityHeaders`) ; ne pas le répéter dans Nginx.
+
+### Base de données : rôle limité
+Le compte `equitab` créé par Docker est superutilisateur Postgres : il sert
+seulement aux migrations. L'application doit se connecter avec un rôle qui ne
+peut que lire et écrire les données :
+
+```bash
+DB_APP_USER=equitab_app DB_APP_PASSWORD='un-mot-de-passe-fort' sh docker/postgres/role-application.sh
+# .env : DB_USERNAME=equitab_app et DB_PASSWORD=le même mot de passe
+docker compose up -d app queue-worker scheduler
+# Migrations, toujours avec le compte propriétaire
+# (DB_OWNER_PASSWORD = l'ancien DB_PASSWORD, celui du compte equitab) :
+docker compose exec -e DB_USERNAME=equitab -e DB_PASSWORD="$DB_OWNER_PASSWORD" app php artisan migrate --force
+```
+
+### Jetons et sessions
+- Jetons de l'API mobile valables 30 jours (`SANCTUM_TOKEN_EXPIRATION`), purgés chaque jour.
+- Cookie de session réservé à HTTPS dès que `APP_URL` commence par `https://`.
+- `TRUSTED_PROXIES` : à remplir seulement si un proxy (Cloudflare…) est placé devant Nginx.
 
 ---
 

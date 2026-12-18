@@ -25,7 +25,7 @@ class NewMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nouveau message de ' . $this->sender->name . ' - Equitab',
+            subject: 'Nouveau message de ' . $this->sender->display_name . ' - Equitab',
         );
     }
 
@@ -35,7 +35,7 @@ class NewMessage extends Mailable
             view: 'emails.chat.new-message',
             with: [
                 'recipientName'  => $this->recipient->name,
-                'senderName' => $this->sender->name,
+                'senderName' => $this->sender->display_name,
                 'groupName' => $this->groupName,
                 'messagePreview' => $this->messagePreview,
                 'chatUrl' => config('app.url') . '/dashboard/chat',
