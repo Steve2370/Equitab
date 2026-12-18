@@ -5,10 +5,16 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" inertia="description" content="Equitab - Plateforme de partage d'abonnements numériques. Partagez Netflix, Spotify, Disney+ et économisez jusqu'à 75%.">
         <meta name="robots" content="index, follow">
-        <link rel="canonical" href="{{ url()->current() }}">
+        {{-- Adresse canonique construite depuis APP_URL, pas depuis l'hôte de la
+             requête : www.equitab.ca sert les mêmes pages et ne doit pas se
+             déclarer canonique. --}}
+        @php
+            $canonicalUrl = rtrim(config('app.url'), '/').(request()->path() === '/' ? '/' : '/'.request()->path());
+        @endphp
+        <link rel="canonical" href="{{ $canonicalUrl }}">
         <meta property="og:type" content="website">
-        <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:image" content="{{ url('/media/equitab-story-poster.png') }}">
+        <meta property="og:url" content="{{ $canonicalUrl }}">
+        <meta property="og:image" content="{{ rtrim(config('app.url'), '/') }}/media/equitab-story-poster.png">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="720">
         <meta property="og:site_name" content="Equitab">
