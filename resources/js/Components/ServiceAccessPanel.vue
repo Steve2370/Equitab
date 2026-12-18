@@ -121,7 +121,7 @@ async function copy(field: 'email' | 'password') {
                 <h2 class="font-semibold text-equitab-navy">Invitation envoyée par le fournisseur</h2>
                 <p class="text-sm text-gray-600">Le propriétaire indique qu’une invitation a été envoyée à <span class="break-all font-medium text-equitab-navy">{{ emailInvitation.recipient_email }}</span>. Consultez votre boîte courriel, y compris les indésirables, et acceptez l’invitation sur le site du fournisseur.</p>
                 <p class="text-sm text-gray-600">Pour Bitwarden, le propriétaire doit ensuite confirmer votre adhésion dans Bitwarden. Cet envoi ne garantit pas encore que votre accès fonctionne.</p>
-                <p class="text-xs text-gray-600">Vous n’avez rien à confirmer dans EquitAb. Si vous ne recevez pas le courriel ou ne pouvez pas accéder au service, contactez le propriétaire. Ne partagez jamais votre mot de passe maître.</p>
+                <p class="text-xs text-gray-600">Vous n’avez rien à confirmer dans Equitab. Si vous ne recevez pas le courriel ou ne pouvez pas accéder au service, contactez le propriétaire. Ne partagez jamais votre mot de passe maître.</p>
             </div>
             <div v-else-if="invitationUrl" class="space-y-3">
                 <h2 class="font-semibold text-equitab-navy">Votre invitation est disponible</h2>

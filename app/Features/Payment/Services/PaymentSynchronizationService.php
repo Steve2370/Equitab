@@ -239,7 +239,7 @@ final class PaymentSynchronizationService
                 $total += $payment['amount_paid'];
             }
             $ids = array_values(array_unique($ids));
-            // EquitAb currently accepts a single card payment per invoice.
+            // Equitab currently accepts a single card payment per invoice.
             // Mixed / out-of-band settlements require explicit reconciliation.
             if (count($ids) !== 1 || $total !== $amount) {
                 throw new BillingUnavailable;

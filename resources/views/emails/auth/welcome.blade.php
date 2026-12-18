@@ -108,7 +108,7 @@ a:focus-visible { outline: 3px solid #187a57; outline-offset: 4px; }
 
         <a href="{{ config('app.url') }}" target="_blank">
 
-      <img alt="EquitAb" src="{{ rtrim(config('app.url'), '/') }}/Images/EquitabLogo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" height="auto">
+      <img alt="Equitab" src="{{ rtrim(config('app.url'), '/') }}/Images/EquitabLogo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" height="auto">
 
         </a>
 
@@ -347,7 +347,7 @@ a:focus-visible { outline: 3px solid #187a57; outline-offset: 4px; }
               <tr>
                 <td align="left" style="font-size:0px;padding:20px 0 0;word-break:break-word;">
 
-      <div style="font-family:Montserrat, Arial, sans-serif;font-size:13px;line-height:1.7;text-align:left;color:#686b70;">Retrouvez vos groupes et vos paiements dans <a href="{{ $loginUrl }}" style="color:#187a57;">votre espace EquitAb</a>.</div>
+      <div style="font-family:Montserrat, Arial, sans-serif;font-size:13px;line-height:1.7;text-align:left;color:#686b70;">Retrouvez vos groupes et vos paiements dans <a href="{{ $loginUrl }}" style="color:#187a57;">votre espace Equitab</a>.</div>
 
                 </td>
               </tr>
@@ -412,7 +412,7 @@ a:focus-visible { outline: 3px solid #187a57; outline-offset: 4px; }
               <tr>
                 <td align="left" style="font-size:0px;padding:0;word-break:break-word;">
 
-      <div style="font-family:Montserrat, Arial, sans-serif;font-size:11px;line-height:1.75;text-align:left;color:#686b70;">© {{ date('Y') }} EquitAb · Partage d’abonnements<br>Ce courriel concerne votre compte ou votre activité sur EquitAb.</div>
+      <div style="font-family:Montserrat, Arial, sans-serif;font-size:11px;line-height:1.75;text-align:left;color:#686b70;">© {{ date('Y') }} Equitab · Partage d’abonnements<br>Ce courriel concerne votre compte ou votre activité sur Equitab.</div>
 
                 </td>
               </tr>

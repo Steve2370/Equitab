@@ -7,7 +7,7 @@ withDefaults(defineProps<{ light?: boolean }>(), { light: false });
         :src="
             light ? '/Images/EquitabLogoblanc.svg' : '/Images/EquitabLogo.svg'
         "
-        alt="EquitAb"
+        alt="Equitab"
         width="1707"
         height="397"
     />

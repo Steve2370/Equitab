@@ -11,7 +11,7 @@ final class VerificationMail
     public function __invoke(User $user, string $url): MailMessage
     {
         return (new MailMessage)
-            ->subject('Confirmez votre courriel pour commencer sur EquitAb')
+            ->subject('Confirmez votre courriel pour commencer sur Equitab')
             ->action('Confirmer mon courriel', $url)
             ->markdown('emails.auth.verify-email', [
                 'userName' => $user->name,

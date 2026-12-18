@@ -21,7 +21,7 @@ const submit = () => {
 
         <h1 class="mb-4 text-2xl font-semibold text-equitab-navy">Confirmez votre courriel.</h1>
         <p class="mb-4 text-sm leading-relaxed text-gray-600">
-            Ouvrez le courriel EquitAb et cliquez sur « Confirmer mon courriel ».
+            Ouvrez le courriel Equitab et cliquez sur « Confirmer mon courriel ».
             Vous retrouverez ensuite votre espace ou votre invitation.
         </p>
         <p class="mb-6 text-sm leading-relaxed text-gray-600">

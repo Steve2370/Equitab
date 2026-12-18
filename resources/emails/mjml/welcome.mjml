@@ -17,7 +17,7 @@
 <mj-text font-size="14px" padding="0">Préparez votre groupe et gardez-le en brouillon. La vérification d’identité et l’activation Stripe sont nécessaires au moment de publier.</mj-text>
       </mj-column></mj-section>
       <mj-section css-class="email-section"><mj-column>
-        <mj-button href="{{ $exploreUrl }}">Explorer les abonnements</mj-button>        <mj-text mj-class="note" padding="20px 0 0">Retrouvez vos groupes et vos paiements dans <a href="{{ $loginUrl }}" style="color:#187a57;">votre espace EquitAb</a>.</mj-text>
+        <mj-button href="{{ $exploreUrl }}">Explorer les abonnements</mj-button>        <mj-text mj-class="note" padding="20px 0 0">Retrouvez vos groupes et vos paiements dans <a href="{{ $loginUrl }}" style="color:#187a57;">votre espace Equitab</a>.</mj-text>
       </mj-column></mj-section>
     </mj-wrapper>
     <mj-include path="./partials/footer.mjml" />

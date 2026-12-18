@@ -63,7 +63,7 @@
     </style>
 </head>
 <body>
-    <header class="wrap"><a href="/" aria-label="Equitab - accueil"><img src="/Images/EquitabLogo.svg" alt="EquitAb" width="1707" height="397"></a></header>
+    <header class="wrap"><a href="/" aria-label="Equitab - accueil"><img src="/Images/EquitabLogo.svg" alt="Equitab" width="1707" height="397"></a></header>
     <main class="wrap">
         <section>
             <p class="eyebrow"><span aria-hidden="true"></span>{{ $eyebrow }}</p>

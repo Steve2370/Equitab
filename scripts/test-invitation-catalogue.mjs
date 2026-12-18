@@ -100,7 +100,7 @@ test('preparation keeps blank price input and explains monthly contributions ver
         supportedCurrencies: ['CAD', 'EUR'], enabledCurrencies: ['CAD'],
     });
     assert.ok(html.includes('Aucun tarif prérempli.'));
-    assert.ok(html.includes('cotisations EquitAb sont mensuelles'));
+    assert.ok(html.includes('cotisations Equitab sont mensuelles'));
     assert.ok(html.includes('vous avancez ce coût'));
     assert.ok(html.includes('sans modifier votre contrat fournisseur'));
     assert.ok(html.includes('id="owner-price-hint"'));
@@ -135,7 +135,7 @@ test('NordPass annual CAD reference prefills a monthly cost but preserves the ow
     });
     assert.match(html, /Catalogue : 7,49\u00a0CAD/);
     assert.match(html, /id="owner-field-total_price"[^>]*value="9,00"/);
-    assert.ok(html.includes('cotisations EquitAb sont mensuelles'));
+    assert.ok(html.includes('cotisations Equitab sont mensuelles'));
     assert.ok(html.includes('vous avancez ce coût'));
 });
 

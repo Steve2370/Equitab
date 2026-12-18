@@ -39,7 +39,7 @@ function component(path, formState) {
             if (name === '@/utils/groupDraft') return drafts;
             if (name === '@/utils/money') return money;
             if (name.endsWith('StripeCardForm.vue')) return { __esModule: true, default: defineComponent({ setup: () => () => h('div', { 'data-payment-form': true }) }) };
-            if (name.endsWith('EquitabWordmark.vue')) return { __esModule: true, default: defineComponent({ setup: () => () => h('img', { alt: 'EquitAb' }) }) };
+            if (name.endsWith('EquitabWordmark.vue')) return { __esModule: true, default: defineComponent({ setup: () => () => h('img', { alt: 'Equitab' }) }) };
             if (name.endsWith('GuestLayout.vue')) return { __esModule: true, default: defineComponent({ setup: (_, { slots }) => () => h('main', slots.default?.()) }) };
             throw new Error(`Unexpected dependency: ${name}`);
         },
@@ -67,7 +67,7 @@ test('guest receives explicit login and registration actions, never a card form'
     const html = await renderInvite('guest');
     assert.ok(html.includes('href="/invite/synthetic/continue?auth=register"'));
     assert.ok(html.includes('href="/invite/synthetic/continue?auth=login"'));
-    assert.ok(html.includes('alt="EquitAb"'));
+    assert.ok(html.includes('alt="Equitab"'));
     assert.ok(!html.includes('data-payment-form'));
     assert.ok(!html.includes('Continuer vers le paiement'));
 });

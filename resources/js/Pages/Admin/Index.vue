@@ -28,7 +28,7 @@ defineProps<{
 }>();
 </script>
 <template>
-    <Head title="Vue d’ensemble - Admin EquitAb" />
+    <Head title="Vue d’ensemble - Admin Equitab" />
     <AdminLayout>
         <AdminPageHeader
             title="Le partage, en perspective."
@@ -90,7 +90,7 @@ defineProps<{
             </div>
             <div class="finance-earnings">
                 <span class="finance-icon"><CreditCard :size="23" /></span>
-                <h3>Commissions EquitAb</h3>
+                <h3>Commissions Equitab</h3>
                 <p v-for="total in stats.paymentTotalsByCurrency" :key="total.currency">{{ formatMoney(total.equitabEarnings, total.currency) }}</p>
                 <p v-if="!stats.paymentTotalsByCurrency.length">Aucune commission</p>
                 <span

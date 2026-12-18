@@ -1,9 +1,9 @@
 ---
 name: equitab-experience
-description: Concevoir et réaliser l’expérience EquitAb, plateforme québécoise de partage d’abonnements, avec des cartes de service expressives, des interactions soignées et des parcours financiers lisibles. Utiliser pour sa refonte, ses composants et ses écrans responsives, pas pour LaughTube ou une autre marque.
+description: Concevoir et réaliser l’expérience Equitab, plateforme québécoise de partage d’abonnements, avec des cartes de service expressives, des interactions soignées et des parcours financiers lisibles. Utiliser pour sa refonte, ses composants et ses écrans responsives, pas pour LaughTube ou une autre marque.
 ---
 
-# EquitAb Experience
+# Equitab Experience
 
 ## Intention
 
@@ -14,7 +14,7 @@ cohérent et montants en dollars canadiens.
 
 Ce skill a sa propre direction. Ne pas hériter du thème, des composants narratifs
 ou des contraintes de LaughTube. Réutiliser uniquement des solutions techniques
-neutres si elles servent EquitAb.
+neutres si elles servent Equitab.
 
 Le brief est le document utilisateur « inspirations_ui_equitab.docx ». Ses questions
 « À COMPLÉTER » sont des notes de préparation, pas des réponses de l’utilisateur.

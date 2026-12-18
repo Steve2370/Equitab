@@ -332,8 +332,16 @@ function pageFor(url) {
         const populated = !empty;
         Object.assign(props, {
             userName: demoUser.name,
-            totalSavings: populated ? 37 : 0,
-            monthlySpend: populated ? 15 : 0,
+            monthlyTotalsByCurrency: populated
+                ? [
+                      {
+                          currency: "CAD",
+                          totalSavings: 3700,
+                          monthlySpend: 1500,
+                          unavailableSavingsCount: 0,
+                      },
+                  ]
+                : [],
             activeSubscriptionsCount: populated ? 3 : 0,
             ...(populated && url.searchParams.has("details")
                 ? {
@@ -357,6 +365,7 @@ function pageFor(url) {
                           id: 1,
                           groupName: "Spotify - groupe de démonstration",
                           amount: 300,
+                          currency: "CAD",
                           status: "pending",
                           paidAt: null,
                           dueDate: "12 oct. 2026",

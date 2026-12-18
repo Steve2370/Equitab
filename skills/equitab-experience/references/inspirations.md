@@ -1,11 +1,11 @@
-# Traduction des inspirations EquitAb
+# Traduction des inspirations Equitab
 
 Source : document Word fourni par l’utilisateur, lu et inspecté sur ses dix pages.
-La sélection ci-dessous est une interprétation créative pour EquitAb ; elle ne
+La sélection ci-dessous est une interprétation créative pour Equitab ; elle ne
 prescrit pas de recopier les sites, leurs assets ni leurs technologies.
 Liens consultés le 5 octobre 2026. Une lecture web ne vérifie pas les animations.
 
-| Référence | Élément aimé dans le brief | Adaptation à EquitAb |
+| Référence | Élément aimé dans le brief | Adaptation à Equitab |
 | --- | --- | --- |
 | [Lusion](https://lusion.co/about/) | Nom monumental, entrée, cartes en profondeur, séquence au défilement | Une signature de marque et des cartes de collection ; récit en étapes. Les gestes financiers restent hors de cette mise en scène. |
 | [Gustavo Batista](https://gustavobatista.dev/) | Nom avec relief 3D | Profondeur typographique légère, sans masquer le concept ni imposer un chargement WebGL. |
@@ -28,7 +28,7 @@ accents lumineux réservés aux actions, scènes colorées propres à chaque ser
 Une carte est construite comme une petite scène de divertissement posée sur une
 fiche financière nette. La face informative ne tourne pas avec la décoration.
 
-La navigation peut avoir une surface flottante discrète. Le nom EquitAb et les
+La navigation peut avoir une surface flottante discrète. Le nom Equitab et les
 scènes apportent le caractère. Les mouvements réagissent au geste : apparition
 courte, léger relief sous la souris, pression du bouton, transition vers le détail.
 Sur téléphone, les mêmes informations sont présentes dans une colonne et les

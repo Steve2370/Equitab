@@ -59,7 +59,7 @@ class CurrencyEmailTest extends TestCase
                 'sqlite' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => ''],
             ]],
             'mail' => ['default' => 'array', 'mailers' => ['array' => ['transport' => 'array']],
-                'from' => ['address' => 'preview@example.test', 'name' => 'EquitAb']],
+                'from' => ['address' => 'preview@example.test', 'name' => 'Equitab']],
             'cache' => ['default' => 'array', 'stores' => ['array' => ['driver' => 'array']]],
             'session' => ['driver' => 'array'],
             'queue' => ['default' => 'null', 'connections' => ['null' => ['driver' => 'null']]],
@@ -198,7 +198,7 @@ class CurrencyEmailTest extends TestCase
                 $this->assertStringContainsString('href="'.e($value).'"', $html);
             }
         }
-        foreach (['alt="EquitAb"', 'https://equitab.example/Images/EquitabLogo.png', '#187a57', '#303b37', '#f6f8f6', 'overflow-wrap', 'Montserrat, Arial, sans-serif'] as $theme) {
+        foreach (['alt="Equitab"', 'https://equitab.example/Images/EquitabLogo.png', '#187a57', '#303b37', '#f6f8f6', 'overflow-wrap', 'Montserrat, Arial, sans-serif'] as $theme) {
             $this->assertStringContainsString($theme, $html);
         }
         $this->assertLessThan(102400, strlen($html));

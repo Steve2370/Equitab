@@ -14,7 +14,7 @@ export interface ServiceBrand {
     ink: string;
 }
 // Service identities: name and colors only. No third-party logo is shown;
-// cards display the service name. These colors identify services, not EquitAb actions.
+// cards display the service name. These colors identify services, not Equitab actions.
 const identities: Record<string, ServiceBrand> = {
     netflix: {
         name: "Netflix",

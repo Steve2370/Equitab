@@ -46,7 +46,7 @@ const title = computed(() => confirmed.value ? 'Paiement confirmé'
                     <Clock v-else class="h-8 w-8 text-equitab-navy" aria-hidden="true" />
                 </div>
                 <h1 class="mt-4 text-2xl font-semibold text-equitab-navy">{{ title }}</h1>
-                <p class="mt-2 text-sm text-gray-500">{{ confirmed ? 'Votre abonnement est actif. Retrouvez les informations d’accès ci-dessous.' : 'Nous vérifions votre abonnement auprès du serveur EquitAb.' }}</p>
+                <p class="mt-2 text-sm text-gray-500">{{ confirmed ? 'Votre abonnement est actif. Retrouvez les informations d’accès ci-dessous.' : 'Nous vérifions votre abonnement auprès du serveur Equitab.' }}</p>
             </div>
             <div class="rounded-xl border border-gray-100 bg-white overflow-hidden mb-4">
                 <div class="p-5 text-white" :style="{ background: `linear-gradient(135deg, ${gradient.from}, ${gradient.to})` }">

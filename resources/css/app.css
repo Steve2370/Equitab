@@ -9,7 +9,7 @@
     --color-equitab-emerald-dark: #126344;
 }
 
-/* EquitAb: original logo green; darker action/text tone for legibility. */
+/* Equitab: original logo green; darker action/text tone for legibility. */
 @theme {
     --color-eq-brand: #35af7f;
     --color-eq-ink: #303b37;
@@ -147,7 +147,8 @@
         [class~="bg-equitab-emerald/5"],
         [class~="bg-equitab-emerald/10"],
         .bg-amber-50,
-        [class~="bg-amber-50/50"]
+        [class~="bg-amber-50/50"],
+        .bg-red-50
     ) {
     background-color: #fff;
 }

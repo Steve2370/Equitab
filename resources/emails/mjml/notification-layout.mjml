@@ -1,8 +1,8 @@
 <mjml lang="fr">
   <mj-head>
     <mj-include path="./partials/head.mjml" />
-    <mj-title>Votre compte EquitAb</mj-title>
-    <mj-preview>Une étape pour votre compte EquitAb.</mj-preview>
+    <mj-title>Votre compte Equitab</mj-title>
+    <mj-preview>Une étape pour votre compte Equitab.</mj-preview>
   </mj-head>
   <mj-body background-color="#f6f8f6" width="600px">
     <mj-include path="./partials/header.mjml" />
