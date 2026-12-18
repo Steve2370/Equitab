@@ -87,7 +87,7 @@ class EmailVerificationJourneyTest extends AccountSecurityTestCase
         $transport = Mail::mailer('array')->getSymfonyTransport();
         $messages = $transport->messages()->map(fn ($sent) => $sent->getOriginalMessage());
         $this->assertCount(2, $messages, 'Existing welcome mail plus the confirmation, with no duplicates.');
-        $confirmation = $messages->sole(fn ($mail) => $mail->getSubject() === 'Confirmez votre courriel pour commencer sur EquitAb');
+        $confirmation = $messages->sole(fn ($mail) => $mail->getSubject() === 'Confirmez votre courriel pour commencer sur Equitab');
         $this->assertSame('delivery@example.test', $confirmation->getTo()[0]->getAddress());
         $this->assertStringContainsString('Bonjour Camille Démo,', $confirmation->getHtmlBody());
         $this->assertStringContainsString('Confirmer mon courriel', $confirmation->getTextBody());

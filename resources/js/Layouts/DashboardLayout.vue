@@ -111,7 +111,7 @@ function closeMenu() {
         <div class="flex justify-end border-b border-eq-line bg-white px-4 py-4 sm:px-8 lg:ml-64"><MarketSelector /></div>
         <aside
             id="dashboard-navigation"
-            class="workspace-sidebar border-b border-eq-line lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0 [&>*]:shrink-0"
+            class="workspace-sidebar border-b border-eq-line max-lg:fixed max-lg:inset-x-0 max-lg:top-20 max-lg:bottom-0 max-lg:z-40 max-lg:overflow-y-auto max-lg:overscroll-contain lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0 [&>*]:shrink-0"
             :class="sidebarOpen ? 'block' : 'hidden'"
         >
             <Link

@@ -1,5 +1,5 @@
 <x-mail::message>
-# Bienvenue sur EquitAb !
+# Bienvenue sur Equitab !
 
 <p>Bonjour {{ $userName }},</p>
 
@@ -11,12 +11,12 @@ Vous pourrez ensuite rejoindre un groupe ou préparer le partage de votre abonne
 Confirmer mon courriel
 </x-mail::button>
 
-Ce lien est valable pendant {{ $expiresInMinutes }} minutes. S’il a expiré, connectez-vous à EquitAb et cliquez sur « Renvoyer le courriel ».
+Ce lien est valable pendant {{ $expiresInMinutes }} minutes. S’il a expiré, connectez-vous à Equitab et cliquez sur « Renvoyer le courriel ».
 
 Si vous n’avez pas créé ce compte, ignorez ce courriel. Ne confirmez pas une inscription qui n’est pas la vôtre.
 
 À bientôt,
-L’équipe EquitAb
+L’équipe Equitab
 
 <x-slot:subcopy>
 Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :

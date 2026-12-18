@@ -1,5 +1,5 @@
 <mjml lang="fr">
-  <mj-head><mj-include path="./partials/head.mjml" /><mj-preview>Un nouveau message vous attend dans votre espace EquitAb.</mj-preview></mj-head>
+  <mj-head><mj-include path="./partials/head.mjml" /><mj-preview>Un nouveau message vous attend dans votre espace Equitab.</mj-preview></mj-head>
   <mj-body background-color="#f6f8f6" width="600px">
     <mj-include path="./partials/header.mjml" />
     <mj-wrapper background-color="#ffffff" border="1px solid #dce5df" border-radius="24px" padding="32px 0" css-class="email-card">
@@ -14,7 +14,7 @@
 <mj-text padding="0" css-class="email-copy">« {{ $messagePreview }} »</mj-text>
       </mj-column></mj-section>
       <mj-section css-class="email-section"><mj-column>
-        <mj-button href="{{ $chatUrl }}">Lire et répondre</mj-button>        <mj-text mj-class="note" padding="20px 0 0">Poursuivez la conversation dans votre espace EquitAb.</mj-text>
+        <mj-button href="{{ $chatUrl }}">Lire et répondre</mj-button>        <mj-text mj-class="note" padding="20px 0 0">Poursuivez la conversation dans votre espace Equitab.</mj-text>
       </mj-column></mj-section>
     </mj-wrapper>
     <mj-include path="./partials/footer.mjml" />

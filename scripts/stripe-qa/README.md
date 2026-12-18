@@ -21,7 +21,7 @@ de règlement plateforme, de transfert, de règlement propriétaire et de commis
 
 ## Hypothèses explicites
 
-- Flux de destination charge existant d'EquitAb, sans `on_behalf_of`.
+- Flux de destination charge existant d'Equitab, sans `on_behalf_of`.
 - Commission existante de 5 %, avec son arrondi actuel ; aucun changement de tarif.
 - CAD ou EUR, unités mineures entières ; propriétaire réglé dans la devise facturée.
 - Le transfert brut est rapproché du règlement brut de la plateforme et non du

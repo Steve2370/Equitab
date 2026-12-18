@@ -51,7 +51,7 @@ function onSuccess(): void {
         <div class="w-full max-w-md">
 
             <div class="text-center mb-8">
-                <Link href="/" aria-label="EquitAb - accueil"><EquitabWordmark /></Link>
+                <Link href="/" aria-label="Equitab - accueil"><EquitabWordmark /></Link>
                 <p class="mt-1 text-sm text-gray-500">Vous avez reçu une invitation privée</p>
             </div>
 

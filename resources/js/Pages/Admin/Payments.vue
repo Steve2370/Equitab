@@ -33,7 +33,7 @@ defineProps<{
             description="Les transactions terminées et les commissions enregistrées, toutes périodes."
             section="LE SUIVI / PAIEMENTS"
             ><div class="eq-panel px-5 py-4">
-                <p class="text-xs text-eq-muted">Commissions EquitAb · par devise</p>
+                <p class="text-xs text-eq-muted">Commissions Equitab · par devise</p>
                 <p v-for="total in paymentTotalsByCurrency" :key="total.currency" class="mt-2 break-words text-2xl font-semibold text-eq-green">
                     {{ formatMoney(total.equitabEarnings, total.currency) }}
                 </p>

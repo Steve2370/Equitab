@@ -152,7 +152,7 @@ function statusLabel(status: string): string {
                         : 'Aucun pour le moment'
                 "
             />
-            <div class="rounded-xl border border-gray-100 bg-white p-5">
+            <div class="eq-panel p-6">
                 <TrustScoreGauge
                     v-if="trustScore !== undefined"
                     :score="trustScore"
@@ -178,7 +178,7 @@ function statusLabel(status: string): string {
                 <h2 class="font-semibold text-eq-ink">Vos abonnements</h2>
                 <Link
                     href="/dashboard/subscriptions"
-                    class="text-sm text-equitab-emerald hover:underline"
+                    class="eq-link shrink-0"
                 >
                     Voir tout →
                 </Link>
@@ -247,7 +247,7 @@ function statusLabel(status: string): string {
                 <h2 class="font-semibold text-eq-ink">Prochaines échéances</h2>
                 <Link
                     href="/dashboard/payments"
-                    class="text-sm text-equitab-emerald hover:underline"
+                    class="eq-link shrink-0"
                 >
                     Voir tout →
                 </Link>
@@ -265,7 +265,7 @@ function statusLabel(status: string): string {
                 </p>
                 <Link
                     href="/"
-                    class="mt-2 text-sm font-medium text-equitab-emerald hover:underline"
+                    class="eq-link mt-2"
                 >
                     Parcourir les abonnements →
                 </Link>

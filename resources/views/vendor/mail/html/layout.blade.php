@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr" dir="auto" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
   <head>
-    <title>Votre compte EquitAb</title>
+    <title>Votre compte Equitab</title>
     <!--[if !mso]><!-->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <!--<![endif]-->
@@ -72,9 +72,9 @@ a:focus-visible { outline: 3px solid #187a57; outline-offset: 4px; }
 
       <body style="word-spacing:normal;background-color:#f6f8f6;">
 
-    <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">Une étape pour votre compte EquitAb.</div>
+    <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">Une étape pour votre compte Equitab.</div>
 
-        <div aria-label="Votre compte EquitAb" aria-roledescription="email" role="article" lang="fr" dir="auto" style="word-spacing:normal;background-color:#f6f8f6;">
+        <div aria-label="Votre compte Equitab" aria-roledescription="email" role="article" lang="fr" dir="auto" style="word-spacing:normal;background-color:#f6f8f6;">
 
 
       <!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
@@ -108,7 +108,7 @@ a:focus-visible { outline: 3px solid #187a57; outline-offset: 4px; }
 
         <a href="{{ config('app.url') }}" target="_blank">
 
-      <img alt="EquitAb" src="{{ rtrim(config('app.url'), '/') }}/Images/EquitabLogo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" height="auto">
+      <img alt="Equitab" src="{{ rtrim(config('app.url'), '/') }}/Images/EquitabLogo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" height="auto">
 
         </a>
 
@@ -253,7 +253,7 @@ a:focus-visible { outline: 3px solid #187a57; outline-offset: 4px; }
               <tr>
                 <td align="left" style="font-size:0px;padding:0;word-break:break-word;">
 
-      <div style="font-family:Montserrat, Arial, sans-serif;font-size:11px;line-height:1.75;text-align:left;color:#686b70;">© {{ date('Y') }} EquitAb · Partage d’abonnements<br>Ce courriel concerne votre compte ou votre activité sur EquitAb.</div>
+      <div style="font-family:Montserrat, Arial, sans-serif;font-size:11px;line-height:1.75;text-align:left;color:#686b70;">© {{ date('Y') }} Equitab · Partage d’abonnements<br>Ce courriel concerne votre compte ou votre activité sur Equitab.</div>
 
                 </td>
               </tr>

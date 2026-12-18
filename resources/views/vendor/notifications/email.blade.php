@@ -8,11 +8,11 @@
 @if ($isVerification)
 # Confirmez votre courriel.
 
-Il reste une étape pour activer votre compte EquitAb. Confirmez votre adresse courriel pour rejoindre un groupe ou préparer le partage de votre abonnement.
+Il reste une étape pour activer votre compte Equitab. Confirmez votre adresse courriel pour rejoindre un groupe ou préparer le partage de votre abonnement.
 @elseif ($isPasswordReset)
 # Un nouveau mot de passe.
 
-Vous avez demandé à réinitialiser le mot de passe de votre compte EquitAb. Utilisez le bouton ci-dessous pour en choisir un nouveau.
+Vous avez demandé à réinitialiser le mot de passe de votre compte Equitab. Utilisez le bouton ci-dessous pour en choisir un nouveau.
 @else
 # {{ $greeting ?: 'Bonjour,' }}
 
@@ -29,7 +29,7 @@ Vous avez demandé à réinitialiser le mot de passe de votre compte EquitAb. Ut
 @endisset
 
 @if ($isVerification)
-Si vous n’avez pas créé de compte EquitAb, vous pouvez ignorer ce courriel.
+Si vous n’avez pas créé de compte Equitab, vous pouvez ignorer ce courriel.
 @elseif ($isPasswordReset)
 Ce lien expire dans {{ config('auth.passwords.'.config('auth.defaults.passwords').'.expire') }} minutes.
 
@@ -41,7 +41,7 @@ Vous n’avez pas fait cette demande ? Ignorez ce courriel. Votre mot de passe r
 @endforeach
 @endif
 
-{{ $salutation ?: 'L’équipe EquitAb' }}
+{{ $salutation ?: 'L’équipe Equitab' }}
 
 @isset($actionText)
 <x-slot:subcopy>

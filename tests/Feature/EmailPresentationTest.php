@@ -97,7 +97,7 @@ class EmailPresentationTest extends BillingTestCase
         $message = (new VerifyEmail)->toMail($user);
         $html = (string) $message->render();
         $this->assertTheme($html);
-        $this->assertSame('Confirmez votre courriel pour commencer sur EquitAb', $message->subject);
+        $this->assertSame('Confirmez votre courriel pour commencer sur Equitab', $message->subject);
         $this->assertStringContainsString('Bonjour Camille,', $html);
         $this->assertStringContainsString('60 minutes', $html);
         $this->assertStringContainsString('Confirmer mon courriel', $html);
@@ -148,7 +148,7 @@ class EmailPresentationTest extends BillingTestCase
         $html = (string) $message->render();
         $this->assertTheme($html);
         $this->assertStringContainsString('Choisir un nouveau mot de passe', $html);
-        $this->assertStringContainsString('L’équipe EquitAb', $html);
+        $this->assertStringContainsString('L’équipe Equitab', $html);
         $this->assertStringContainsString('href="'.e($message->actionUrl).'"', $html);
         $this->assertStringContainsString('/reset-password/synthetic-preview-token', $message->actionUrl);
         parse_str(parse_url($message->actionUrl, PHP_URL_QUERY), $query);
@@ -181,7 +181,7 @@ class EmailPresentationTest extends BillingTestCase
     private function assertTheme(string $html): void
     {
         $this->assertStringContainsString('https://equitab.example/Images/EquitabLogo.png', $html);
-        $this->assertStringContainsString('alt="EquitAb"', $html);
+        $this->assertStringContainsString('alt="Equitab"', $html);
         $this->assertStringContainsString('#187a57', $html);
         $this->assertStringContainsString('#303b37', $html);
         $this->assertStringContainsString('#f6f8f6', $html);
@@ -214,7 +214,7 @@ class EmailPresentationTest extends BillingTestCase
             'message' => new NewMessage($user, $user, $group->name, 'Bonjour ! Les informations sont disponibles dans votre groupe.', 1),
             'identity' => new IdentityVerified($user),
             'connect' => new ConnectAccountActivated($user),
-            'admin' => new AdminMessage($user, 'Votre compte EquitAb', "Merci de nous avoir écrit.\nVous pouvez retrouver votre groupe dans votre espace EquitAb."),
+            'admin' => new AdminMessage($user, 'Votre compte Equitab', "Merci de nous avoir écrit.\nVous pouvez retrouver votre groupe dans votre espace Equitab."),
         };
     }
 

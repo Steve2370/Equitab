@@ -158,13 +158,13 @@ function saveInvitation(member: MemberAccess): void {
     if (providerEmail.value && !invitationSent.value) return;
     const payload: Record<string, string | boolean> = providerEmail.value ? { invitation_sent: true } : { invitation_url: invitationUrl.value.trim() };
     void submit(`/api/groups/${props.group.id}/members/${member.id}/service-access`, "PUT", payload,
-        providerEmail.value ? "Envoi déclaré. Après acceptation par le membre, confirmez-le également dans Bitwarden. EquitAb ne vérifie pas l’accès chez le fournisseur."
-            : "Invitation enregistrée. Elle sera visible par ce membre uniquement après validation du paiement. Sa validité chez le fournisseur n’est pas vérifiée par EquitAb.");
+        providerEmail.value ? "Envoi déclaré. Après acceptation par le membre, confirmez-le également dans Bitwarden. Equitab ne vérifie pas l’accès chez le fournisseur."
+            : "Invitation enregistrée. Elle sera visible par ce membre uniquement après validation du paiement. Sa validité chez le fournisseur n’est pas vérifiée par Equitab.");
 }
 function confirmRemoval(member: MemberAccess): void {
     if (!member.revoke_required || !removedAtProvider.value || editor.value?.member !== member.id || editor.value.action !== "revoke") return;
     void submit(`/api/groups/${props.group.id}/members/${member.id}/service-access/revoke`, "POST", { removed_at_provider: true },
-        "Retrait déclaré. EquitAb a enregistré votre confirmation ; aucune action automatique n’a été effectuée chez le fournisseur.");
+        "Retrait déclaré. Equitab a enregistré votre confirmation ; aucune action automatique n’a été effectuée chez le fournisseur.");
 }
 function invalidatePage(): void {
     generation++;
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Head title="Gérer les accès - EquitAb" />
+    <Head title="Gérer les accès - Equitab" />
     <DashboardLayout>
         <div class="owner-flow service-access">
             <header>
@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
                         <p class="owner-hint">Le membre doit accepter l’invitation, puis vous devez le confirmer dans Bitwarden. La déclaration d’envoi ne prouve pas que son accès fonctionne.</p>
                     </template>
                     <p v-else class="owner-hint">Créez l’invitation chez le fournisseur pour le membre concerné, puis enregistrez son lien HTTPS ici. Vous pouvez préparer le lien pendant que son paiement est en attente : il ne sera affiché au membre qu’après validation du paiement.</p>
-                    <p class="owner-hint">Ne partagez jamais votre mot de passe principal, votre coffre personnel ni vos codes de récupération. EquitAb ne crée ni ne retire les invitations chez le fournisseur.</p>
+                    <p class="owner-hint">Ne partagez jamais votre mot de passe principal, votre coffre personnel ni vos codes de récupération. Equitab ne crée ni ne retire les invitations chez le fournisseur.</p>
                     <nav class="provider-links" aria-label="Interfaces officielles des fournisseurs">
                         <template v-if="providerEmail">
                             <a href="https://vault.bitwarden.com/" target="_blank" rel="noopener noreferrer" class="owner-text-button">Bitwarden</a>
@@ -244,7 +244,7 @@ onBeforeUnmount(() => {
                             </div>
                             <p v-if="member.revoked_at" class="owner-hint">Retrait déclaré le {{ dateLabel(member.revoked_at) }}. Déclaration du propriétaire, sans vérification chez le fournisseur.</p>
                             <p v-else-if="member.revoke_required" class="access-notice">Retrait à effectuer chez le fournisseur. Retirez ou annulez l’invitation de ce membre dans son interface, puis confirmez ci-dessous.</p>
-                            <p v-else-if="member.provided_at" class="owner-hint">{{ providerEmail ? 'Envoi déclaré' : 'Lien enregistré' }} le {{ dateLabel(member.provided_at) }}. {{ providerEmail ? 'Après acceptation, pensez à confirmer le membre dans Bitwarden.' : 'Le lien n’est accessible qu’après validation du paiement.' }} Aucun accès fonctionnel n’est certifié par EquitAb.</p>
+                            <p v-else-if="member.provided_at" class="owner-hint">{{ providerEmail ? 'Envoi déclaré' : 'Lien enregistré' }} le {{ dateLabel(member.provided_at) }}. {{ providerEmail ? 'Après acceptation, pensez à confirmer le membre dans Bitwarden.' : 'Le lien n’est accessible qu’après validation du paiement.' }} Aucun accès fonctionnel n’est certifié par Equitab.</p>
                             <p v-else class="owner-hint">{{ providerEmail && member.status === 'pending_payment' ? 'Attendez la validation du paiement avant d’envoyer l’invitation Bitwarden.' : 'Aucune invitation enregistrée.' }}</p>
 
                             <form v-if="editor?.member === member.id && editor.action === 'deliver' && canDeliver(member)" class="access-editor" @submit.prevent="saveInvitation(member)">

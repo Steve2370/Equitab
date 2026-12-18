@@ -522,7 +522,7 @@ un opérateur, les groupes, brouillons, tentatives et paiements restent inchang�
 Les nouvelles installations/commandes de préparation utilisent la même référence.
 Inclure cette migration dans toute liste explicite de migrations de déploiement.
 
-Décision produit : les cotisations EquitAb restent mensuelles et le propriétaire
+Décision produit : les cotisations Equitab restent mensuelles et le propriétaire
 saisit son coût réel total ramené au mois avant répartition. Aucun prix nul ou
 promotionnel fictif n'est prérempli. Un paiement annuel fournisseur reste annuel :
 le propriétaire avance ce coût, sans transformer son contrat en abonnement mensuel.
@@ -582,7 +582,7 @@ fournisseurs, sans requête distante : leur validité fonctionnelle n’est donc
 certifiée. Pour un éventuel **groupe historique** Bitwarden Families, le courriel fournisseur reste pris en charge (envoi déclaré
 par le propriétaire après paiement, acceptation puis confirmation dans Bitwarden),
 pas un lien Enterprise inventé ni un mot de passe maître. Le membre n’a aucune
-confirmation à faire **dans EquitAb** pour conserver son accès ou son paiement.
+confirmation à faire **dans Equitab** pour conserver son accès ou son paiement.
 
 Le contrôle prévu après 48 h est conservé pour les éléments non fournis ; ni
 l’absence d’ouverture ni le silence du membre ne déclenchent un remboursement.
@@ -599,11 +599,11 @@ La trace de livraison est conservée après un retrait : recevoir l’invitation
 quitter le groupe ne transforme pas cet accès livré en accès « non fourni » au
 contrôle des 48 h. Le lien retiré ne reste pas consultable.
 
-Après annulation/expiration, l’accès EquitAb est refusé. Les invitations à retirer
+Après annulation/expiration, l’accès Equitab est refusé. Les invitations à retirer
 sont signalées au propriétaire, même pour un groupe archivé. Il doit réellement
-retirer le membre chez le fournisseur puis le déclarer ; EquitAb ne prétend pas
+retirer le membre chez le fournisseur puis le déclarer ; Equitab ne prétend pas
 effectuer une révocation distante. Un lien déjà copié ne peut pas être effacé du
-côté du membre par la seule révocation EquitAb.
+côté du membre par la seule révocation Equitab.
 
 Déploiement distinct : sauvegarder, arrêter workers/scheduler, appliquer les deux
 migrations additives, remplacer l’application et reconstruire les assets, puis
@@ -646,7 +646,7 @@ supprimer les comptes ni casser les engagements existants.
 
 Avant ouverture publique :
 
-- Vérifier l'éligibilité **du compte Stripe EquitAb** aux versements Canada/EEE,
+- Vérifier l'éligibilité **du compte Stripe Equitab** aux versements Canada/EEE,
   les pays activés dans Connect, les capacités et les devises de règlement.
   La disponibilité générale dans la documentation ne garantit pas celle du compte.
 - Réaliser une recette Stripe sandbox : propriétaire canadien et européen
@@ -878,7 +878,7 @@ l’aperçu, hormis les lectures des conversations fictives. Les formulaires,
 redirections Stripe et mutations financières doivent être testés séparément
 dans un environnement applicatif de test avant mise en ligne.
 
-#### Identité EquitAb et administration
+#### Identité Equitab et administration
 
 La marque utilise les fichiers originaux `public/Images/EquitabLogo.svg` et
 `EquitabLogoblanc.svg`, sans recréation du symbole. Les accents suivent le vert
@@ -897,7 +897,7 @@ Depuis le 9 octobre 2026, aucun logo de service tiers n’est affiché ni héber
 (le dossier `public/Images/services/` a été supprimé) : les cartes, le sélecteur
 propriétaire, les tableaux de bord et l’animation de connexion montrent uniquement
 le nom du service. Un logo est une marque de commerce ; l’afficher pour promouvoir
-EquitAb peut laisser croire à un partenariat. `scripts/test-service-presentation.mjs`
+Equitab peut laisser croire à un partenariat. `scripts/test-service-presentation.mjs`
 échoue si un logo ou une référence à ce dossier réapparaît.
 
 Refonte de novembre 2026 : le nom du service s'affiche en grand sur l'illustration
@@ -925,7 +925,7 @@ compte n’est exécuté pendant ces vérifications.
 
 #### Mon espace : surfaces blanches
 
-La déclinaison membre utilise un fond blanc, des cartes blanches et le vert EquitAb
+La déclinaison membre utilise un fond blanc, des cartes blanches et le vert Equitab
 pour les actions. Les statistiques n’ont plus de fonds mauves ou multicolores.
 Les abonnements et le choix de service emploient des logos sur fond blanc,
 sans scènes illustrées ni dégradés. Les couleurs des alertes restent fonctionnelles.

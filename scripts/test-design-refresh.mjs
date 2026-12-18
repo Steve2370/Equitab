@@ -3,7 +3,7 @@
 // Rendu réel des composants Vue, sans réseau ni Laravel.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -184,4 +184,31 @@ test('the global stylesheet only hides elements while the reveal is armed, never
     const css = readFileSync(new URL('../resources/css/app.css', import.meta.url), 'utf8');
     assert.match(css, /\.eq-reveal-ready \.eq-reveal:not\(\.is-visible\) \{\s*opacity: 0;/);
     assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.eq-reveal-ready \.eq-reveal:not\(\.is-visible\),\s*\.eq-reveal-ready \.eq-reveal\.is-visible \{\s*opacity: 1;\s*animation: none;/);
+});
+
+test("le menu mobile de Mon espace s'ouvre à l'écran, même après défilement", () => {
+    const layout = readFileSync(resolve(root, 'Layouts/DashboardLayout.vue'), 'utf8');
+    const aside = layout.match(/<aside[\s\S]*?>/)[0];
+    for (const cls of ['max-lg:fixed', 'max-lg:top-20', 'max-lg:bottom-0', 'max-lg:overflow-y-auto']) {
+        assert.ok(aside.includes(cls), `classe manquante sur le menu : ${cls}`);
+    }
+});
+
+test('Mon espace garde des surfaces blanches pour tous les états de paiement', () => {
+    const css = readFileSync(resolve(root, '../css/app.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.eq-member-space\n    :where('), css.indexOf('.eq-workspace {'));
+    for (const bg of ['bg-equitab-emerald/10', '.bg-amber-50', '.bg-red-50']) assert.ok(rule.includes(bg), bg);
+});
+
+test('la marque s’écrit « Equitab » dans toute l’interface', () => {
+    const out = [];
+    const walk = dir => {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+            const path = resolve(dir, entry.name);
+            if (entry.isDirectory()) walk(path);
+            else if (/\.(vue|ts)$/.test(entry.name) && readFileSync(path, 'utf8').includes('EquitAb')) out.push(path);
+        }
+    };
+    walk(root);
+    assert.deepEqual(out, []);
 });

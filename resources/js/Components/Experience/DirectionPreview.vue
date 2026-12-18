@@ -157,14 +157,14 @@ function price(cents: number) {
             <a
                 href="/direction"
                 class="direction-logo"
-                aria-label="EquitAb - aperçu de la nouvelle direction"
+                aria-label="Equitab - aperçu de la nouvelle direction"
                 ><span class="logo-symbol" aria-hidden="true"
                     ><i /><i /><i /><i /></span
                 >equit<span>ab</span></a
             >
             <nav aria-label="Navigation de l’aperçu">
                 <a href="#collection" class="nav-selected">Explorer</a
-                ><a href="#ensemble">L’esprit EquitAb</a>
+                ><a href="#ensemble">L’esprit Equitab</a>
             </nav>
             <a
                 href="#collection"
@@ -405,7 +405,7 @@ function price(cents: number) {
                     /></a>
                 </div>
                 <div class="footer-bottom">
-                    <span>EquitAb · Direction créative 01</span
+                    <span>Equitab · Direction créative 01</span
                     ><span>Fait pour être ensemble. Pensé pour vous.</span
                     ><span>Aperçu interactif · Aucun paiement</span>
                 </div>

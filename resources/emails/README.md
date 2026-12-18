@@ -1,4 +1,4 @@
-# Courriels EquitAb
+# Courriels Equitab
 
 Les sources sont dans `mjml/`. Les fichiers Blade de `resources/views/emails/`
 et le layout `resources/views/vendor/mail/html/layout.blade.php` sont générés :
