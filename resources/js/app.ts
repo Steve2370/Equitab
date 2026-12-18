@@ -22,12 +22,19 @@ import Pusher from 'pusher-js';
     enabledTransports: ['ws', 'wss'],
 });
 
-const appName = import.meta.env.VITE_APP_NAME || 'Equitab';
+// La marque s'écrit « Equitab » : on ne dépend pas de VITE_APP_NAME, dont la
+// valeur en production a déjà affiché une autre graphie dans les titres que
+// Google indexe. Un titre qui contient déjà la marque n'est pas suffixé une
+// deuxième fois (« Partager Netflix - Equitab - Equitab »).
+const appName = 'Equitab';
 
 installReveal();
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => {
+        if (!title) return appName;
+        return /equitab/i.test(title) ? title : `${title} - ${appName}`;
+    },
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.vue`,

@@ -35,7 +35,9 @@ function submit() {
 }
 </script>
 <template>
-    <Head title="Connexion" />
+    <Head title="Connexion">
+        <meta head-key="description" name="description" content="Connectez-vous à Equitab pour gérer vos groupes de partage d'abonnements et vos paiements." />
+    </Head>
     <div class="collection-login">
         <a href="#login-form" class="login-skip"
             >Aller au formulaire de connexion</a

@@ -3,5 +3,9 @@ Allow: /
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /api
+Disallow: /invite/
+Disallow: /payment/
+Disallow: /stripe/
+Disallow: /group-drafts
 
 Sitemap: https://equitab.ca/sitemap.xml

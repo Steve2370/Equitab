@@ -35,7 +35,13 @@ defineProps<Props>();
 </script>
 
 <template>
-    <Head :title="`Partager ${subscription.name} - Equitab`" />
+    <Head :title="`Partager ${subscription.name} - Equitab`">
+        <meta
+            head-key="description"
+            name="description"
+            :content="`Rejoignez un groupe de partage ${subscription.name} sur Equitab et payez seulement votre part de l'abonnement. Paiements sécurisés par Stripe.`"
+        />
+    </Head>
 
     <div class="eq-experience min-h-screen">
         <NavbarWithSearch

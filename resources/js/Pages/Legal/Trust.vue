@@ -6,7 +6,9 @@ import Footer from '@/Components/Footer.vue';
 </script>
 
 <template>
-    <Head title="Charte de confiance - Equitab" />
+    <Head title="Charte de confiance - Equitab">
+        <meta head-key="description" name="description" content="La charte de confiance d'Equitab : nos engagements envers les membres et les organisateurs de groupes de partage." />
+    </Head>
     <div class="eq-experience eq-workspace min-h-screen">
         <NavbarWithSearch />
 

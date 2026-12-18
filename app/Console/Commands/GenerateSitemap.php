@@ -18,7 +18,6 @@ class GenerateSitemap extends Command
 
         $sitemap->add(Url::create('/')->setPriority(1.0)->setChangeFrequency('daily'));
         $sitemap->add(Url::create('/services')->setPriority(0.9)->setChangeFrequency('daily'));
-        $sitemap->add(Url::create('/login')->setPriority(0.7));
         $sitemap->add(Url::create('/register')->setPriority(0.8));
         $sitemap->add(Url::create('/conditions')->setPriority(0.3));
         $sitemap->add(Url::create('/confidentialite')->setPriority(0.3));

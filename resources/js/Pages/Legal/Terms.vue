@@ -5,7 +5,9 @@ import Footer from '@/Components/Footer.vue';
 </script>
 
 <template>
-    <Head title="Conditions d'utilisation - Equitab" />
+    <Head title="Conditions d'utilisation - Equitab">
+        <meta head-key="description" name="description" content="Les conditions d'utilisation d'Equitab : règles de partage des abonnements, paiements, remboursements et responsabilités." />
+    </Head>
     <div class="eq-experience eq-workspace min-h-screen">
         <NavbarWithSearch />
 

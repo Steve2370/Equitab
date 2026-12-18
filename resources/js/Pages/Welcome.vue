@@ -157,7 +157,9 @@ const faqs = [
 ];
 </script>
 <template>
-    <Head title="Les bonnes choses se partagent" />
+    <Head title="Les bonnes choses se partagent">
+        <meta head-key="description" name="description" content="Equitab, la plateforme canadienne pour partager vos abonnements numériques : rejoignez un groupe Netflix, Spotify ou Disney+ et payez seulement votre part, en toute sécurité avec Stripe." />
+    </Head>
     <div class="eq-experience home-collection">
         <a href="#main-content" class="eq-skip eq-button">Aller au contenu</a>
         <NavbarWithSearch

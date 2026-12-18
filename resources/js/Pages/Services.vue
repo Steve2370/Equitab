@@ -77,7 +77,9 @@ function resetFilters() {
 }
 </script>
 <template>
-    <Head title="La collection - tous les services" />
+    <Head title="La collection - tous les services">
+        <meta head-key="description" name="description" content="Tous les abonnements que vous pouvez partager sur Equitab : streaming, musique, logiciels et plus. Trouvez un groupe ouvert et divisez le prix." />
+    </Head>
     <div class="services-collection" :class="{ 'without-motion': !motion }">
         <a href="#catalog" class="catalog-skip">Aller aux services</a>
         <CollectionHeader />

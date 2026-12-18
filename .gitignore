@@ -47,3 +47,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /.qa
+
+# Généré chaque nuit sur le serveur (php artisan equitab:generate-sitemap)
+/public/sitemap.xml
