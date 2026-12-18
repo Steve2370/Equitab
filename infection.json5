@@ -1,0 +1,12 @@
+{
+  // Campagne de mutation : lancer scripts/qa/mutation.sh (Infection en .phar,
+  // aucune dépendance Composer ajoutée). Rapports dans .qa/ (ignoré par git).
+  "source": {
+    "directories": ["app"]
+  },
+  "timeout": 60,
+  "logs": { "text": ".qa/infection.log", "summary": ".qa/infection-summary.log", "json": ".qa/infection.json" },
+  "tmpDir": ".qa/infection-tmp",
+  "testFramework": "phpunit",
+  "mutators": { "@default": true }
+}
