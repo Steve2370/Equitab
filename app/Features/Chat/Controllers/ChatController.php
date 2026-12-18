@@ -80,7 +80,7 @@ class ChatController extends Controller
         return [
             'groupId' => $group->id,
             'subscriptionName' => $group->subscription->name,
-            'otherName' => $other->name,
+            'otherName' => $other->display_name,
             'otherId' => $other->id,
             'otherAvatar' => $other->avatar,
             'lastMessage' => $lastMessage?->body,
@@ -109,7 +109,7 @@ class ChatController extends Controller
             ->values()
             ->map(fn ($m) => [
                 'id' => $m->user->id,
-                'name' => $m->user->name,
+                'name' => $m->user->display_name,
                 'avatar' => $m->user->avatar,
             ]);
 
@@ -151,7 +151,7 @@ class ChatController extends Controller
                 'id' => $m->id,
                 'body' => $m->body,
                 'sender_id' => $m->sender_id,
-                'sender_name' => $m->sender->name,
+                'sender_name' => $m->sender->display_name,
                 'sender_avatar' => $m->sender->avatar,
                 'created_at' => $m->created_at->format('H:i'),
                 'is_mine' => $m->sender_id === $user->id,
@@ -213,7 +213,7 @@ class ChatController extends Controller
             'id' => $message->id,
             'body' => $message->body,
             'sender_id' => $message->sender_id,
-            'sender_name' => $message->sender->name,
+            'sender_name' => $message->sender->display_name,
             'sender_avatar' => $message->sender->avatar,
             'created_at' => $message->created_at->format('H:i'),
             'is_mine' => true,

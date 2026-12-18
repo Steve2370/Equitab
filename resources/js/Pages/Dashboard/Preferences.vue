@@ -18,6 +18,7 @@ interface Props {
         username: string | null;
         avatar: string | null;
         email: string;
+        has_password: boolean;
         locale: string;
         currency: string;
         timezone: string;
@@ -32,6 +33,10 @@ interface Props {
 
 const props = defineProps<Props>();
 const page = usePage();
+const deleteError = computed(() => {
+    const errors = page.props.errors as Record<string, string> | undefined;
+    return errors?.password ?? errors?.confirmation ?? null;
+});
 const successMessage = computed(() => (page.props as any).flash?.success);
 
 const activeTab = ref<"profile" | "notifications" | "privacy" | "danger">(
@@ -97,7 +102,10 @@ function deleteAccount(): void {
     if (!deletePassword.value) return;
     isDeleting.value = true;
     router.delete("/dashboard/preferences/account", {
-        data: { password: deletePassword.value },
+        // Un compte Google n'a pas de mot de passe : il confirme avec son courriel.
+        data: props.user.has_password
+            ? { password: deletePassword.value }
+            : { confirmation: deletePassword.value },
         onFinish: () => {
             isDeleting.value = false;
         },
@@ -391,23 +399,29 @@ function deleteAccount(): void {
                     </div>
 
                     <p class="mb-4 text-sm text-gray-500">
-                        La suppression de votre compte est irréversible. Toutes
-                        vos données seront définitivement effacées, y compris
-                        vos groupes, paiements et messages.
+                        La suppression de votre compte est irréversible. Vos
+                        groupes seront fermés et tous vos abonnements Equitab
+                        résiliés : plus aucun prélèvement ne sera fait.
                     </p>
 
                     <div class="rounded-xl border border-red-100 bg-red-50 p-4">
                         <p class="mb-3 text-sm font-medium text-red-700">
-                            Confirmez votre mot de passe pour supprimer votre
-                            compte
+                            {{
+                                props.user.has_password
+                                    ? "Confirmez votre mot de passe pour supprimer votre compte"
+                                    : "Saisissez votre adresse courriel pour supprimer votre compte"
+                            }}
                         </p>
                         <input
-                            aria-label="Mot de passe actuel pour confirmer la suppression"
+                            :aria-label="props.user.has_password ? 'Mot de passe actuel pour confirmer la suppression' : 'Adresse courriel pour confirmer la suppression'"
                             v-model="deletePassword"
-                            type="password"
-                            placeholder="Votre mot de passe actuel"
+                            :type="props.user.has_password ? 'password' : 'email'"
+                            :placeholder="props.user.has_password ? 'Votre mot de passe actuel' : props.user.email"
                             class="w-full rounded-lg border border-red-200 bg-white px-3 py-2.5 text-sm focus:border-red-400 focus:outline-none"
                         />
+                        <p v-if="deleteError" class="mt-2 text-sm text-red-700" role="alert">
+                            {{ deleteError }}
+                        </p>
                         <button
                             @click="deleteAccount"
                             :disabled="isDeleting || !deletePassword"

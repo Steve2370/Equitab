@@ -27,6 +27,15 @@ class Group extends Model
         'tier', 'invite_token', 'access_mode',
     ];
 
+    /**
+     * Jamais dans une sérialisation JSON ou Inertia : les identifiants sont
+     * déchiffrés à la lecture (cast encrypted) et le jeton donne accès au groupe.
+     * Les points d'accès qui en ont besoin les lisent explicitement.
+     */
+    protected $hidden = [
+        'credential_email', 'credential_password', 'credential_notes', 'invite_token',
+    ];
+
     protected function casts(): array
     {
         return [

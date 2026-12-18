@@ -325,6 +325,55 @@ class BillingRecoveryTest extends TestCase
         $this->assertSame('closed', $group->fresh()->status);
     }
 
+    public function test_owner_self_deletion_closes_groups_and_cancels_member_subscriptions(): void
+    {
+        [, $member, $group] = $this->fixture();
+        $owner = $group->owner;
+        $token = $owner->createToken('equitab');
+        $this->gateway->shouldReceive('cancelSubscription')->once()->with('sub_recovery');
+        $this->actingAs($owner)->delete('/dashboard/preferences/account', ['password' => 'password'])
+            ->assertSessionHasNoErrors()->assertRedirect('/');
+        $this->assertGuest();
+        $this->assertSoftDeleted('users', ['id' => $owner->id]);
+        $this->assertSame('closed', $group->fresh()->status);
+        $this->assertNotNull($member->fresh()->cancellation_requested_at);
+        $this->assertSame('canceled', $member->fresh()->subscription_status);
+        $this->assertDatabaseMissing('personal_access_tokens', ['id' => $token->accessToken->id]);
+    }
+
+    public function test_member_self_deletion_cancels_their_own_subscription(): void
+    {
+        [, $member] = $this->fixture();
+        $this->gateway->shouldReceive('cancelSubscription')->once()->with('sub_recovery');
+        $this->actingAs($member->user)->delete('/dashboard/preferences/account', ['password' => 'password'])
+            ->assertSessionHasNoErrors()->assertRedirect('/');
+        $this->assertSoftDeleted('users', ['id' => $member->user_id]);
+        $this->assertSame('canceled', $member->fresh()->subscription_status);
+    }
+
+    public function test_self_deletion_keeps_cancellation_for_retry_when_stripe_fails(): void
+    {
+        [, $member] = $this->fixture();
+        $this->gateway->shouldReceive('cancelSubscription')->once()->andThrow(new RuntimeException('PRIVATE_PROVIDER_SECRET'));
+        $this->actingAs($member->user)->delete('/dashboard/preferences/account', ['password' => 'password'])
+            ->assertRedirect('/')->assertSessionHas('success', 'Votre compte a été supprimé. La résiliation de vos abonnements est en cours.');
+        $this->assertNotNull($member->fresh()->cancellation_requested_at);
+        $this->gateway->shouldReceive('cancelSubscription')->once();
+        $this->artisan('equitab:reconcile-payments')->assertExitCode(0);
+        $this->assertSame('canceled', $member->fresh()->subscription_status);
+    }
+
+    public function test_google_account_without_password_confirms_deletion_with_its_email(): void
+    {
+        $user = User::factory()->create(['password' => null, 'email' => 'google@example.com']);
+        $this->actingAs($user)->delete('/dashboard/preferences/account', ['confirmation' => 'autre@example.com'])
+            ->assertSessionHasErrors('confirmation');
+        $this->assertNotNull(User::find($user->id));
+        $this->actingAs($user)->delete('/dashboard/preferences/account', ['confirmation' => ' Google@Example.com '])
+            ->assertSessionHasNoErrors()->assertRedirect('/');
+        $this->assertSoftDeleted('users', ['id' => $user->id]);
+    }
+
     public function test_admin_cannot_delete_self(): void
     {
         $admin = $this->admin();

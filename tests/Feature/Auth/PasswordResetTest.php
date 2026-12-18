@@ -69,4 +69,26 @@ class PasswordResetTest extends AccountSecurityTestCase
             return true;
         });
     }
+
+    public function test_reset_link_answer_does_not_reveal_whether_an_account_exists(): void
+    {
+        Notification::fake();
+        $user = User::factory()->create();
+
+        $known = $this->from('/forgot-password')->post('/forgot-password', ['email' => $user->email]);
+        $unknown = $this->from('/forgot-password')->post('/forgot-password', ['email' => 'personne@example.com']);
+
+        $known->assertSessionHasNoErrors()->assertRedirect('/forgot-password');
+        $unknown->assertSessionHasNoErrors()->assertRedirect('/forgot-password');
+        $this->assertSame($known->getSession()->get('status'), $unknown->getSession()->get('status'));
+    }
+
+    public function test_reset_link_requests_are_rate_limited(): void
+    {
+        Notification::fake();
+        for ($i = 0; $i < 6; $i++) {
+            $this->post('/forgot-password', ['email' => "inconnu{$i}@example.com"])->assertRedirect();
+        }
+        $this->post('/forgot-password', ['email' => 'inconnu7@example.com'])->assertStatus(429);
+    }
 }

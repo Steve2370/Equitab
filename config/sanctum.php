@@ -50,7 +50,9 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Jetons de l'API mobile : 30 jours par défaut. Aucune valeur ne désactive
+    // l'expiration : une valeur vide ou 0 revient à 30 jours.
+    'expiration' => (int) env('SANCTUM_TOKEN_EXPIRATION', 43200) ?: 43200,
 
     /*
     |--------------------------------------------------------------------------
