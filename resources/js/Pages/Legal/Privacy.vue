@@ -5,7 +5,9 @@ import Footer from '@/Components/Footer.vue';
 </script>
 
 <template>
-    <Head title="Politique de confidentialité - Equitab" />
+    <Head title="Politique de confidentialité - Equitab">
+        <meta head-key="description" name="description" content="Comment Equitab collecte, utilise et protège vos renseignements personnels, conformément aux lois canadiennes." />
+    </Head>
     <div class="eq-experience eq-workspace min-h-screen">
         <NavbarWithSearch />
 

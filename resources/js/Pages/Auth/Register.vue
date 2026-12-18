@@ -31,7 +31,9 @@ function submit(): void {
 </script>
 
 <template>
-    <Head title="Inscription" />
+    <Head title="Inscription">
+        <meta head-key="description" name="description" content="Créez votre compte Equitab gratuitement et commencez à partager vos abonnements numériques au Canada." />
+    </Head>
 
     <AuthExperienceLayout>
         <p class="eq-eyebrow text-eq-muted">Bienvenue dans le partage</p>

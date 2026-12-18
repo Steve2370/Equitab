@@ -3,16 +3,20 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Equitab - Plateforme de partage d'abonnements numériques. Partagez Netflix, Spotify, Disney+ et économisez jusqu'à 75%.">
+        <meta name="description" inertia="description" content="Equitab - Plateforme de partage d'abonnements numériques. Partagez Netflix, Spotify, Disney+ et économisez jusqu'à 75%.">
         <meta name="robots" content="index, follow">
         <link rel="canonical" href="{{ url()->current() }}">
         <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ url('/media/equitab-story-poster.png') }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="720">
         <meta property="og:site_name" content="Equitab">
         <meta property="og:title" content="Equitab - Partagez vos abonnements au Canada">
         <meta property="og:description" content="Partagez Netflix, Spotify, Disney+ et économisez jusqu'à 75%. Paiements sécurisés par Stripe.">
         <meta property="og:locale" content="fr_CA">
         <meta name="twitter:card" content="summary_large_image">
-        <title inertia>{{ config('app.name', 'Equitab') }}</title>
+        <title inertia>Equitab</title>
 
         <link rel="icon" type="image/x-icon" href="/favicon.ico">
         <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
