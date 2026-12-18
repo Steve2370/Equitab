@@ -7,9 +7,10 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * En-têtes de sécurité posés par l'application elle-même, pour ne pas
- * dépendre seulement de la configuration Nginx du serveur. Un en-tête déjà
- * fixé par un contrôleur (ex. Referrer-Policy: no-referrer) est conservé.
+ * En-tête de sécurité absent de docker/nginx/default.conf. Nginx pose déjà
+ * X-Frame-Options, X-Content-Type-Options, Referrer-Policy et
+ * Permissions-Policy avec « always » (et HSTS côté certbot) : les répéter ici
+ * les doublerait, et un X-Frame-Options en double est ignoré par les navigateurs.
  */
 class SecurityHeaders
 {
@@ -17,22 +18,10 @@ class SecurityHeaders
     {
         $response = $next($request);
 
-        $headers = [
-            'X-Content-Type-Options' => 'nosniff',
-            // Personne ne doit pouvoir afficher Equitab dans un cadre (clickjacking).
-            'X-Frame-Options' => 'SAMEORIGIN',
-            'Content-Security-Policy' => "frame-ancestors 'self'",
-            'Referrer-Policy' => 'strict-origin-when-cross-origin',
-            'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
-        ];
-        if ($request->isSecure()) {
-            $headers['Strict-Transport-Security'] = 'max-age=31536000';
-        }
-
-        foreach ($headers as $name => $value) {
-            if (! $response->headers->has($name)) {
-                $response->headers->set($name, $value);
-            }
+        // Personne ne doit pouvoir afficher Equitab dans un cadre d'un autre
+        // site (clickjacking). Équivalent moderne de X-Frame-Options.
+        if (! $response->headers->has('Content-Security-Policy')) {
+            $response->headers->set('Content-Security-Policy', "frame-ancestors 'self'");
         }
 
         return $response;
