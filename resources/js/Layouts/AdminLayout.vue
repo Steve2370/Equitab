@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import "../../css/admin-insights.css";
 import { Link, usePage } from "@inertiajs/vue3";
 import EquitabWordmark from "@/Components/Experience/EquitabWordmark.vue";
 import {
@@ -14,23 +15,56 @@ import {
     X,
     ArrowUpRight,
     ShieldCheck,
+    Radio,
+    UsersRound,
+    Layers,
+    Wallet,
+    KeyRound,
+    ScrollText,
 } from "lucide-vue-next";
 const page = usePage<{ flash?: { success?: string; error?: string } }>();
 const opened = ref(false);
 const menuButton = ref<HTMLButtonElement>();
 const path = computed(() => page.url.split("?")[0]);
-const navItems = [
-    { href: "/admin", label: "Vue d’ensemble", icon: LayoutDashboard },
-    { href: "/admin/users", label: "Utilisateurs", icon: Users },
-    { href: "/admin/groups", label: "Groupes", icon: FolderOpen },
-    { href: "/admin/payments", label: "Paiements", icon: CreditCard },
-    { href: "/admin/disputes", label: "Litiges", icon: AlertTriangle },
-    { href: "/admin/messages", label: "Messagerie", icon: Mail },
+const navGroups = [
+    {
+        title: "Analyse",
+        items: [
+            { href: "/admin", label: "Vue d’ensemble", icon: LayoutDashboard },
+            { href: "/admin/live", label: "En direct", icon: Radio },
+            { href: "/admin/audience", label: "Audience", icon: UsersRound },
+            { href: "/admin/activity", label: "Groupes et services", icon: Layers },
+            { href: "/admin/finances", label: "Finances", icon: Wallet },
+        ],
+    },
+    {
+        title: "Sécurité",
+        items: [
+            { href: "/admin/logins", label: "Connexions", icon: KeyRound },
+            { href: "/admin/journal", label: "Journal", icon: ScrollText },
+        ],
+    },
+    {
+        title: "Gestion",
+        items: [
+            { href: "/admin/users", label: "Utilisateurs", icon: Users },
+            { href: "/admin/groups", label: "Groupes", icon: FolderOpen },
+            { href: "/admin/payments", label: "Paiements", icon: CreditCard },
+            { href: "/admin/disputes", label: "Litiges", icon: AlertTriangle },
+            { href: "/admin/messages", label: "Messagerie", icon: Mail },
+        ],
+    },
 ];
-const currentLabel = computed(
-    () =>
-        navItems.find((item) => path.value === item.href)?.label ??
-        "Administration",
+const navItems = navGroups.flatMap((group) => group.items);
+// La fiche d'un membre reste rangée sous « Utilisateurs ».
+const activeHref = computed(() =>
+    path.value.startsWith("/admin/members/") ? "/admin/users" : path.value,
+);
+const currentLabel = computed(() =>
+    path.value.startsWith("/admin/members/")
+        ? "Fiche membre"
+        : (navItems.find((item) => path.value === item.href)?.label ??
+          "Administration"),
 );
 watch(
     () => page.url,
@@ -84,19 +118,22 @@ function closeMenu() {
                 <ShieldCheck :size="14" /> ESPACE ADMINISTRATEUR
             </div>
             <nav aria-label="Navigation de l’administration">
-                <Link
-                    v-for="item in navItems"
-                    :key="item.href"
-                    :href="item.href"
-                    :aria-current="path === item.href ? 'page' : undefined"
-                    @click="opened = false"
-                >
-                    <component
-                        :is="item.icon"
-                        :size="18"
-                        aria-hidden="true"
-                    />{{ item.label }}
-                </Link>
+                <div v-for="group in navGroups" :key="group.title" class="admin-nav-group">
+                    <p class="admin-nav-title">{{ group.title }}</p>
+                    <Link
+                        v-for="item in group.items"
+                        :key="item.href"
+                        :href="item.href"
+                        :aria-current="activeHref === item.href ? 'page' : undefined"
+                        @click="opened = false"
+                    >
+                        <component
+                            :is="item.icon"
+                            :size="18"
+                            aria-hidden="true"
+                        />{{ item.label }}
+                    </Link>
+                </div>
             </nav>
             <div class="admin-sidebar-bottom">
                 <p>Le partage, en confiance.</p>
@@ -196,15 +233,27 @@ function closeMenu() {
 }
 .admin-sidebar nav {
     display: grid;
-    gap: 6px;
+    gap: 14px;
     padding: 0 14px;
+}
+.admin-nav-group {
+    display: grid;
+    gap: 3px;
+}
+.admin-nav-title {
+    padding: 0 16px 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7f9387;
 }
 .admin-sidebar nav a {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 49px;
-    padding: 13px 16px;
+    min-height: 40px;
+    padding: 9px 16px;
     border-radius: 14px;
     color: #596e61;
     font-size: 12px;
@@ -298,8 +347,11 @@ function closeMenu() {
     .admin-space-label {
         padding-top: 20px;
     }
-    .admin-sidebar nav {
+    .admin-nav-group {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .admin-nav-title {
+        grid-column: 1 / -1;
     }
     .admin-sidebar nav a {
         padding: 12px 10px;

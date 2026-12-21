@@ -7,7 +7,7 @@ import {
 } from "@/Components/Admin/adminPresentation";
 import ExperienceDialog from "@/Components/Experience/ExperienceDialog.vue";
 
-import { Head, router } from "@inertiajs/vue3";
+import { Head, Link, router } from "@inertiajs/vue3";
 import AdminLayout from "@/Layouts/AdminLayout.vue";
 import { CheckCircle, AlertCircle } from "lucide-vue-next";
 import { ref } from "vue";
@@ -177,7 +177,11 @@ defineProps<{ users: AdminPage<User> }>();
                     >
                         <td data-label="Utilisateur" class="px-4 py-3">
                             <p class="font-medium text-equitab-navy">
-                                {{ user.name }}
+                                <Link
+                                    :href="`/admin/members/${user.id}`"
+                                    class="ins-name-link"
+                                    >{{ user.name }}</Link
+                                >
                             </p>
                             <p class="text-xs text-gray-400">
                                 {{ user.email }}

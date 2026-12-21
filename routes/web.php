@@ -2,6 +2,7 @@
 
 // use App\Http\Controllers\ProfileController;
 use App\Features\Admin\Controllers\AdminController;
+use App\Features\Admin\Controllers\InsightsController;
 use App\Features\Chat\Controllers\ChatController;
 use App\Features\Dashboard\Controllers\DashboardController;
 use App\Features\Group\Controllers\GroupController;
@@ -25,7 +26,14 @@ Route::pattern('group', '[0-9]+');
 Route::post('/market', MarketPreferenceController::class)->middleware('throttle:30,1')->name('market.update');
 
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->group(function () {
-    Route::get('/', [AdminController::class, 'index'])->name('admin.index');
+    Route::get('/', [InsightsController::class, 'overview'])->name('admin.index');
+    Route::get('/live', [InsightsController::class, 'live'])->name('admin.live');
+    Route::get('/audience', [InsightsController::class, 'audience'])->name('admin.audience');
+    Route::get('/activity', [InsightsController::class, 'activity'])->name('admin.activity');
+    Route::get('/finances', [InsightsController::class, 'finances'])->name('admin.finances');
+    Route::get('/logins', [InsightsController::class, 'logins'])->name('admin.logins');
+    Route::get('/journal', [InsightsController::class, 'journal'])->name('admin.journal');
+    Route::get('/members/{user}', [InsightsController::class, 'member'])->whereNumber('user')->name('admin.members.show');
     Route::get('/users', [AdminController::class, 'users'])->name('admin.users');
     Route::get('/groups', [AdminController::class, 'groups'])->name('admin.groups');
     Route::get('/payments', [AdminController::class, 'payments'])->name('admin.payments');

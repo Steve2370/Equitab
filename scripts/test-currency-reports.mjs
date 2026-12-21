@@ -44,6 +44,12 @@ function component(relative) {
             if (name.includes('/Layouts/')) return { __esModule: true, default: layout };
             if (/ExperienceDialog|CredentialsModal|ServiceArtwork/.test(name)) return { __esModule: true, default: empty };
             if (name.endsWith('.vue')) return { __esModule: true, default: component(name.startsWith('@/') ? 'resources/js/' + name.slice(2) : resolve(dirname(path), name)) };
+            if (name.endsWith('/Insights/format') || (name === './format' && path.includes('/Insights/'))) {
+                const source = readFileSync(resolve(root, 'resources/js/Components/Admin/Insights/format.ts'), 'utf8');
+                const result = { exports: {} };
+                vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { exports: result.exports, Intl, Date, Math, Number, String, Array, Object, BigInt });
+                return result.exports;
+            }
             if (name.endsWith('/adminPresentation')) {
                 const source = readFileSync(resolve(root, 'resources/js/Components/Admin/adminPresentation.ts'), 'utf8');
                 const result = { exports: {} };
@@ -74,7 +80,17 @@ function fixtures({ empty: isEmpty = false, long = false } = {}) {
     };
     const groups = isEmpty ? [] : [group];
     return {
-        '/admin': { component: 'Admin/Index', props: { stats: { totalUsers: 2, totalGroups: groups.length, activeGroups: groups.length, totalPayments: payments.length, paymentTotalsByCurrency: totals, openDisputes: 0, verifiedUsers: 2 } } },
+        '/admin': { component: 'Admin/Index', props: (() => {
+            const zero = Object.fromEntries(['visiteurs', 'visites', 'pages_vues', 'duree_moyenne', 'taux_rebond', 'inscriptions', 'membres_actifs', 'connexions',
+                'echecs_connexion', 'groupes_crees', 'adhesions', 'departs', 'paiements_reussis', 'paiements_echoues', 'remboursements', 'litiges'].map((k) => [k, 0]));
+            const money = totals.map((t) => ({ currency: t.currency, payments: t.totalPayments, volume: t.totalRevenue, fees: t.equitabEarnings, refunds: 0, refunded: 0 }));
+            return {
+                stats: { totalUsers: 2, totalPayments: payments.length, paymentTotalsByCurrency: totals },
+                period: { key: '30j', unit: 'day' }, current: { ...zero, paiements_reussis: payments.length }, previous: zero,
+                money: { current: money, previous: [] }, series: {}, pages: [], sources: [], pays: [], appareils: [], navigateurs: [],
+                live: { visiteurs: 0, membres: 0 }, watch: {},
+            };
+        })() },
         '/admin/payments': { component: 'Admin/Payments', props: { payments: page(payments), paymentTotalsByCurrency: totals } },
         '/admin/groups': { component: 'Admin/Groups', props: { groups: page(groups) } },
         '/admin/disputes': { component: 'Admin/Disputes', props: { disputes: page(isEmpty ? [] : [
