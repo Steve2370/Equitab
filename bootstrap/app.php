@@ -1,5 +1,7 @@
 <?php
 
+use App\Features\Admin\Middleware\RecordActivity;
+use App\Features\Admin\Middleware\RecordSiteVisit;
 use App\Features\Auth\Middleware\EnsureSessionIsCurrent;
 use App\Http\Middleware\EnsureEmailIsVerified;
 use App\Http\Middleware\EnsureIsAdmin;
@@ -33,10 +35,15 @@ return Application::configure(basePath: dirname(__DIR__))
             EnsureNotSuspended::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
+            RecordActivity::class,
+            RecordSiteVisit::class,
         ]);
 
         $middleware->api(prepend: [
             EnsureFrontendRequestsAreStateful::class,
+        ]);
+        $middleware->api(append: [
+            RecordActivity::class,
         ]);
 
         $middleware->alias([

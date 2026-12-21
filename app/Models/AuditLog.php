@@ -11,7 +11,7 @@ class AuditLog extends Model
     protected $fillable = [
         'user_id', 'action', 'auditable_type',
         'auditable_id', 'old_values', 'new_values',
-        'ip_address', 'user_agent',
+        'ip_address', 'user_agent', 'metadata',
     ];
 
     protected function casts(): array
@@ -19,6 +19,7 @@ class AuditLog extends Model
         return [
             'old_values' => 'array',
             'new_values' => 'array',
+            'metadata' => 'array',
         ];
     }
 

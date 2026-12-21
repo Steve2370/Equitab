@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
+use App\Features\Admin\Services\DataRetention;
 use App\Jobs\RecalculateGroupPrices;
 
 Artisan::command('inspire', function () {
@@ -20,3 +21,12 @@ Schedule::command('equitab:reconcile-payments')->everyFifteenMinutes();
 // Les jetons API expirent après 30 jours (config/sanctum.php) : on purge
 // ceux qui sont expirés depuis plus de deux jours.
 Schedule::command('sanctum:prune-expired --hours=48')->daily();
+
+// Tableau de bord admin : efface les IP du journal après 90 jours, le journal
+// après 13 mois et les visites anonymes après 25 mois (Loi 25).
+Artisan::command('equitab:purge-insights', function () {
+    foreach (DataRetention::run() as $operation => $rows) {
+        $this->line("{$operation} : {$rows}");
+    }
+})->purpose('Applique les durées de conservation du tableau de bord admin');
+Schedule::command('equitab:purge-insights')->dailyAt('03:40');

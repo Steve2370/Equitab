@@ -22,21 +22,6 @@ use Inertia\Response;
 
 class AdminController extends Controller
 {
-    public function index(CurrencyReportService $reports): Response
-    {
-        return Inertia::render('Admin/Index', [
-            'stats' => [
-                'totalUsers' => User::count(),
-                'totalGroups' => Group::count(),
-                'activeGroups' => Group::where('status', 'open')->count(),
-                'totalPayments' => Payment::where('status', 'completed')->count(),
-                'paymentTotalsByCurrency' => $reports->completedPayments(Payment::query()),
-                'openDisputes' => Dispute::where('status', 'open')->count(),
-                'verifiedUsers' => User::where('identity_status', 'verified')->count(),
-            ],
-        ]);
-    }
-
     public function users(): Response
     {
         $users = User::withCount(['ownedGroups', 'groupMembers'])
