@@ -21,6 +21,7 @@ import {
     Wallet,
     KeyRound,
     ScrollText,
+    FileSpreadsheet,
 } from "lucide-vue-next";
 const page = usePage<{ flash?: { success?: string; error?: string } }>();
 const opened = ref(false);
@@ -35,6 +36,7 @@ const navGroups = [
             { href: "/admin/audience", label: "Audience", icon: UsersRound },
             { href: "/admin/activity", label: "Groupes et services", icon: Layers },
             { href: "/admin/finances", label: "Finances", icon: Wallet },
+            { href: "/admin/export", label: "Exporter (Excel)", icon: FileSpreadsheet },
         ],
     },
     {

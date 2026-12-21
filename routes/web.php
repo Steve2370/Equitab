@@ -2,6 +2,7 @@
 
 // use App\Http\Controllers\ProfileController;
 use App\Features\Admin\Controllers\AdminController;
+use App\Features\Admin\Controllers\ExportController;
 use App\Features\Admin\Controllers\InsightsController;
 use App\Features\Chat\Controllers\ChatController;
 use App\Features\Dashboard\Controllers\DashboardController;
@@ -33,6 +34,8 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->group(functio
     Route::get('/finances', [InsightsController::class, 'finances'])->name('admin.finances');
     Route::get('/logins', [InsightsController::class, 'logins'])->name('admin.logins');
     Route::get('/journal', [InsightsController::class, 'journal'])->name('admin.journal');
+    Route::get('/export', [ExportController::class, 'show'])->name('admin.export');
+    Route::get('/export/excel', [ExportController::class, 'download'])->middleware('throttle:10,1')->name('admin.export.excel');
     Route::get('/members/{user}', [InsightsController::class, 'member'])->whereNumber('user')->name('admin.members.show');
     Route::get('/users', [AdminController::class, 'users'])->name('admin.users');
     Route::get('/groups', [AdminController::class, 'groups'])->name('admin.groups');

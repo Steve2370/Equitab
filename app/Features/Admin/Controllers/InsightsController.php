@@ -65,7 +65,7 @@ class InsightsController extends Controller
         ]);
     }
 
-    private function indicators(CarbonImmutable $from, CarbonImmutable $to): array
+    public function indicators(CarbonImmutable $from, CarbonImmutable $to): array
     {
         $b = [$from, $to];
 
@@ -112,7 +112,7 @@ class InsightsController extends Controller
     }
 
     /** Volume, commissions et remboursements par devise (cents). */
-    private function money(CarbonImmutable $from, CarbonImmutable $to): array
+    public function money(CarbonImmutable $from, CarbonImmutable $to): array
     {
         $paid = DB::select(
             "SELECT currency, COUNT(*) AS n, COALESCE(SUM(amount), 0) AS volume, COALESCE(SUM(platform_fee_amount), 0) AS fees
@@ -166,7 +166,13 @@ class InsightsController extends Controller
         UNION ALL SELECT user_id, created_at FROM group_members WHERE created_at >= ? AND created_at < ?
     SQL;
 
-    private static function activityBindings(\DateTimeInterface $from, \DateTimeInterface $to): array
+    /** Requête des moments d'activité des membres (réutilisée par l'export Excel). */
+    public static function activitySql(): string
+    {
+        return self::ACTIVITY_SQL;
+    }
+
+    public static function activityBindings(\DateTimeInterface $from, \DateTimeInterface $to): array
     {
         return array_merge(...array_fill(0, 4, [$from, $to]));
     }
