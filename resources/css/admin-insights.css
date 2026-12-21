@@ -114,3 +114,14 @@
     .ins-tile strong { font-size: 22px; }
     .ins-variation span { display: none; }
 }
+
+/* Export Excel */
+.ins-export-field { border: 0; padding: 0; margin: 0 0 18px; }
+.ins-export-field legend { font-size: 11px; color: var(--color-eq-muted); margin-bottom: 8px; }
+.ins-export-check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; cursor: pointer; font-size: 13px; }
+.ins-export-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--color-eq-green); }
+.ins-export-check small { display: block; margin-top: 2px; font-size: 11px; color: var(--color-eq-muted); }
+.ins-export-warning { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--color-eq-line); border-radius: 12px; font-size: 12px; }
+.ins-export-warning svg { flex: none; margin-top: 1px; }
+.ins-export-button { display: inline-flex; align-items: center; gap: 8px; }
+.ins-export-note { margin-top: 14px; font-size: 12px; color: var(--color-eq-muted); }
