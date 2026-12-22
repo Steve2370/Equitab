@@ -38,6 +38,7 @@ const props = defineProps<{
     pages: { path: string; name: string; views: number; visitors: number }[];
     sources: Slice[];
     pays: Slice[];
+    geoip?: boolean;
     appareils: Slice[];
     navigateurs: Slice[];
     live: { visiteurs: number; membres: number };
@@ -189,8 +190,14 @@ const watchItems = computed(() => [
                 <BarList :items="sources" :name="sourceName" label="Provenance des visites" />
             </section>
             <section class="eq-panel ins-panel" aria-labelledby="pays-title">
-                <header><h2 id="pays-title">Pays</h2><p>Visiteurs, d’après Cloudflare</p></header>
+                <header><h2 id="pays-title">Pays</h2><p>Visiteurs, d’après Cloudflare ou l’adresse IP</p></header>
                 <BarList :items="pays" :name="countryName" label="Pays des visiteurs" />
+                <p v-if="!geoip" class="ins-note">
+                    Base de pays absente : lancez <code>php artisan equitab:update-geoip</code> sur le serveur.
+                </p>
+                <p v-else class="ins-note">
+                    <a class="eq-link" href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>
+                </p>
             </section>
             <section class="eq-panel ins-panel" aria-labelledby="devices-title">
                 <header><h2 id="devices-title">Appareils et navigateurs</h2><p>Visites</p></header>

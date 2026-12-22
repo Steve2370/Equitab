@@ -3,6 +3,7 @@
 namespace App\Features\Admin\Services;
 
 use App\Features\Admin\Support\Device;
+use App\Features\Admin\Support\GeoIp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -26,7 +27,7 @@ final class ActivityLog
             $ua = (string) $request?->userAgent();
             $device = $ua !== '' ? Device::from($ua) : [];
             $details = array_filter($details + [
-                'pays' => $request ? Device::country($request) : null,
+                'pays' => $request ? app(GeoIp::class)->country($request) : null,
                 'appareil' => $device['device'] ?? null,
                 'navigateur' => $device['browser'] ?? null,
                 'systeme' => $device['os'] ?? null,

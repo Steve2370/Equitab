@@ -16,6 +16,7 @@
         "laravel/socialite": "^5.30",
         "laravel/tinker": "^3.0",
         "league/flysystem-aws-s3-v3": "^3.34",
+        "maxmind-db/reader": "^1.12",
         "openspout/openspout": "^5.16",
         "pragmarx/google2fa": "^9.1",
         "resend/resend-laravel": "^1.4",

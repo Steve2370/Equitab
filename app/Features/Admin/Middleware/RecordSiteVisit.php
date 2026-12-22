@@ -3,6 +3,7 @@
 namespace App\Features\Admin\Middleware;
 
 use App\Features\Admin\Support\Device;
+use App\Features\Admin\Support\GeoIp;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -111,7 +112,7 @@ class RecordSiteVisit
             'path' => $this->path($request),
             'referrer' => $referrer,
             'source' => $source,
-            'country' => Device::country($request),
+            'country' => app(GeoIp::class)->country($request),
             'device' => $device['device'],
             'browser' => $device['browser'],
             'os' => $device['os'],
