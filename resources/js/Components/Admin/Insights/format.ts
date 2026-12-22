@@ -119,6 +119,7 @@ export const METHODS: Record<string, string> = {
 export const REASONS: Record<string, string> = {
     identifiants: "Identifiants incorrects",
     trop_de_tentatives: "Trop de tentatives",
+    code_2fa: "Code de vérification refusé",
 };
 
 export const ACTIONS: Record<string, string> = {
@@ -133,6 +134,9 @@ export const ACTIONS: Record<string, string> = {
     "compte.profil_modifie": "Profil modifié",
     "compte.preferences_modifiees": "Préférences modifiées",
     "compte.photo_modifiee": "Photo modifiée",
+    "compte.2fa_activee": "Double authentification activée",
+    "compte.2fa_desactivee": "Double authentification désactivée",
+    "compte.2fa_codes_remplaces": "Codes de secours remplacés",
     "compte.supprime": "Compte supprimé par le membre",
     "compte.stripe_connect": "Configuration Stripe lancée",
     "compte.verification_identite": "Vérification d’identité lancée",
@@ -155,6 +159,7 @@ export const ACTIONS: Record<string, string> = {
     "admin.utilisateur_reactive": "Admin : compte réactivé",
     "admin.litige_traite": "Admin : litige traité",
     "admin.message_envoye": "Admin : message envoyé",
+    "admin.2fa_reinitialisee": "Admin : double authentification retirée",
     "admin.fiche_consultee": "Admin : fiche consultée",
 };
 

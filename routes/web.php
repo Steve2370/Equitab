@@ -4,6 +4,7 @@
 use App\Features\Admin\Controllers\AdminController;
 use App\Features\Admin\Controllers\ExportController;
 use App\Features\Admin\Controllers\InsightsController;
+use App\Features\Auth\Controllers\TwoFactorSettingsController;
 use App\Features\Chat\Controllers\ChatController;
 use App\Features\Dashboard\Controllers\DashboardController;
 use App\Features\Group\Controllers\GroupController;
@@ -70,6 +71,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/dashboard/preferences', [DashboardController::class, 'updatePreferences']);
     Route::post('/dashboard/preferences/avatar', [DashboardController::class, 'updateAvatar']);
     Route::delete('/dashboard/preferences/account', [DashboardController::class, 'deleteAccount']);
+
+    Route::middleware('throttle:20,1,two-factor:')->prefix('/dashboard/preferences/two-factor')->group(function () {
+        Route::post('/', [TwoFactorSettingsController::class, 'store']);
+        Route::post('/confirm', [TwoFactorSettingsController::class, 'confirm']);
+        Route::post('/recovery-codes', [TwoFactorSettingsController::class, 'recoveryCodes']);
+        Route::delete('/', [TwoFactorSettingsController::class, 'destroy']);
+    });
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

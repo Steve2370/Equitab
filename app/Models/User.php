@@ -23,7 +23,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'name', 'email', 'password',
         'avatar', 'status', 'phone',
         'address', 'city', 'province', 'postal_code', 'country', 'market_country',
-        'timezone', 'two_factor_enabled', 'stripe_connect_account_id',
+        'timezone', 'stripe_connect_account_id',
         'stripe_connect_status', 'stripe_customer_id', 'stripe_identity_session_id',
         'identity_status', 'identity_verified_at', 'trust_score',
         'completed_payments_count', 'disputed_payments_count',
@@ -35,6 +35,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $hidden = [
         'password', 'remember_token', 'auth_version', 'is_admin',
+        'two_factor_secret', 'two_factor_recovery_codes', 'two_factor_last_step',
     ];
 
     protected function casts(): array
@@ -43,6 +44,9 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_enabled' => 'boolean',
+            'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_last_step' => 'integer',
             'identity_verified_at' => 'datetime',
             'trust_score' => 'decimal:2',
             'suspended_until' => 'datetime',
@@ -75,6 +79,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isAdmin(): bool
     {
         return $this->is_admin === true && $this->hasVerifiedEmail() && $this->canAccessAccount();
+    }
+
+    public function hasTwoFactorEnabled(): bool
+    {
+        return $this->two_factor_enabled === true && $this->two_factor_secret !== null;
     }
 
     public function wallet(): HasOne

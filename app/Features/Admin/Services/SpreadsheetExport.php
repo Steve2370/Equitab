@@ -58,6 +58,7 @@ final class SpreadsheetExport
         'not_started' => 'Non configuré', 'restricted' => 'Restreint', 'disabled' => 'Désactivé',
         'public' => 'Public', 'private' => 'Privé', 'invite_only' => 'Sur invitation',
         'mot_de_passe' => 'Mot de passe', 'google' => 'Google', 'identifiants' => 'Identifiants invalides',
+        'code_2fa' => 'Code de vérification refusé',
     ];
 
     private Writer $writer;

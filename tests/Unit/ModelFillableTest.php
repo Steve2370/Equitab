@@ -23,7 +23,11 @@ class ModelFillableTest extends TestCase
 
     /** Security fields changed only by explicit, trusted operations. */
     private const INTENTIONALLY_GUARDED_COLUMNS = [
-        User::class => ['is_admin', 'auth_version'],
+        User::class => [
+            'is_admin', 'auth_version',
+            // Only TwoFactorAuthentication may turn the second factor on or off.
+            'two_factor_enabled', 'two_factor_secret', 'two_factor_recovery_codes', 'two_factor_last_step',
+        ],
         // Only ServiceAccessDelivery may attest delivery or revoke a member's access.
         GroupMember::class => [
             'service_invitation_url', 'service_invitation_channel', 'service_invitation_email',
