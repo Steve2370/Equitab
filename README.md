@@ -359,7 +359,7 @@ equitab/
 | Méthode | Route | Description |
 |---|---|---|
 | `POST` | `/api/register` | Inscription |
-| `POST` | `/api/login` | Connexion |
+| `POST` | `/api/login` | Connexion (`code` requis si la double authentification est active) |
 | `GET` | `/api/groups` | Liste des groupes |
 | `GET` | `/api/groups/{group}` | Détail d'un groupe |
 | `GET` | `/api/groups/{group}/proration` | Calcul pro-rata |
@@ -685,6 +685,18 @@ Tous les webhooks vérifient la signature via `Webhook::constructEvent()`. Les �
 - Avatars stockés sur Cloudflare R2 (jamais en DB)
 - Mots de passe hashés bcrypt
 - Variables d'environnement hors du repo Git
+
+### Double authentification (TOTP)
+Facultative, activée par chaque membre dans **Préférences → Sécurité** avec une
+application d'authentification. Une fois active, un code est exigé à chaque
+connexion : mot de passe, Google et `POST /api/login` (champ `code` ; sans lui,
+réponse 422 avec `two_factor_required: true`).
+
+- Secret et codes de secours chiffrés (`APP_KEY`) ; les codes de secours sont en plus hachés.
+- Un code ne sert qu'une fois ; 5 essais par compte toutes les 15 minutes.
+- L'activation ferme les autres sessions et révoque les jetons API.
+- Téléphone **et** codes de secours perdus : vérifier l'identité du membre, puis
+  `php artisan equitab:two-factor-reset courriel@exemple.com`.
 
 ### Headers HTTP
 ```nginx

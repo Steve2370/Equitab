@@ -231,6 +231,10 @@ class DashboardController extends Controller
                 'show_real_name' => $user->show_real_name ?? true,
                 'allow_direct_contact' => $user->allow_direct_contact ?? true,
             ],
+            'twoFactor' => [
+                'enabled' => $user->hasTwoFactorEnabled(),
+                'recoveryCodesLeft' => count($user->two_factor_recovery_codes ?? []),
+            ],
         ]);
     }
 

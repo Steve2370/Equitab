@@ -3,6 +3,7 @@
 namespace App\Features\Admin\Listeners;
 
 use App\Features\Admin\Services\ActivityLog;
+use App\Features\Auth\Services\SignIn;
 use App\Models\User;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
@@ -98,6 +99,8 @@ class RecordAuthenticationEvents
             str_starts_with($uri, 'auth/{provider}') => mb_substr((string) $route->parameter('provider'), 0, 20) ?: 'oauth',
             $uri === 'register', $uri === 'api/register' => 'inscription',
             $uri === 'login' => 'mot_de_passe',
+            // Deuxième étape : garder la méthode de la première (mot de passe ou Google).
+            $uri === 'two-factor-challenge' => SignIn::pendingMethod(request()),
             $uri === 'api/login' => 'api',
             default => 'session',
         };

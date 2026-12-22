@@ -2,6 +2,8 @@
 
 namespace App\Features\Auth\Requests;
 
+use App\Models\User;
+use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -34,15 +36,20 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to authenticate the request's credentials.
+     * Check the request's credentials. The session itself is opened by SignIn,
+     * once the second factor (if any) has been given too.
      *
      * @throws ValidationException
      */
-    public function authenticate(): void
+    public function authenticate(): User
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        $guard = Auth::guard('web');
+        $credentials = $this->only('email', 'password');
+
+        if (! $guard->validate($credentials)) {
+            event(new Failed('web', $guard->getLastAttempted(), $credentials));
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -50,11 +57,9 @@ class LoginRequest extends FormRequest
             ]);
         }
 
-        $user = Auth::user();
+        $user = $guard->getLastAttempted();
 
         if (! $user->canAccessAccount()) {
-            Auth::logout();
-
             $message = $user->status === 'suspended' && $user->suspended_until
                 ? "Votre compte est suspendu jusqu'au ".$user->suspended_until->format('d M Y à H:i').'.'
                 : 'Ce compte est suspendu ou désactivé.';
@@ -68,7 +73,10 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        $guard->getProvider()->rehashPasswordIfRequired($user, $credentials);
         RateLimiter::clear($this->throttleKey());
+
+        return $user;
     }
 
     /**

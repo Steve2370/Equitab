@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { Head, router, usePage } from "@inertiajs/vue3";
+import TwoFactorSettings from "@/Components/Dashboard/TwoFactorSettings.vue";
 import DashboardLayout from "@/Layouts/DashboardLayout.vue";
 import {
     User,
     Bell,
     Shield,
+    KeyRound,
     Trash2,
     Camera,
     Check,
@@ -29,6 +31,7 @@ interface Props {
         show_real_name: boolean;
         allow_direct_contact: boolean;
     };
+    twoFactor: { enabled: boolean; recoveryCodesLeft: number };
 }
 
 const props = defineProps<Props>();
@@ -39,7 +42,7 @@ const deleteError = computed(() => {
 });
 const successMessage = computed(() => (page.props as any).flash?.success);
 
-const activeTab = ref<"profile" | "notifications" | "privacy" | "danger">(
+const activeTab = ref<"profile" | "notifications" | "privacy" | "security" | "danger">(
     "profile",
 );
 
@@ -47,6 +50,7 @@ const tabs = [
     { key: "profile", label: "Profil public", icon: User },
     { key: "notifications", label: "Notifications", icon: Bell },
     { key: "privacy", label: "Confidentialité", icon: Shield },
+    { key: "security", label: "Sécurité", icon: KeyRound },
     { key: "danger", label: "Danger", icon: Trash2 },
 ] as const;
 
@@ -386,6 +390,13 @@ function deleteAccount(): void {
                         {{ isSaving ? "Sauvegarde..." : "Sauvegarder" }}
                     </button>
                 </div>
+
+                <TwoFactorSettings
+                    v-if="activeTab === 'security'"
+                    :has-password="props.user.has_password"
+                    :enabled="props.twoFactor.enabled"
+                    :recovery-codes-left="props.twoFactor.recoveryCodesLeft"
+                />
 
                 <div
                     v-if="activeTab === 'danger'"

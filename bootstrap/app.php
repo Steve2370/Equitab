@@ -82,7 +82,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->dontFlash([
             'credential_email', 'credential_password', 'credential_notes',
             'data.credential_email', 'data.credential_password', 'data.credential_notes',
-            'invitation_url',
+            'invitation_url', 'code',
         ]);
         $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
             // Keep the draft API contract in production too, including expired

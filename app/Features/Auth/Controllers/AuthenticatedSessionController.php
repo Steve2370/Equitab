@@ -3,9 +3,8 @@
 namespace App\Features\Auth\Controllers;
 
 use App\Features\Auth\Requests\LoginRequest;
-use App\Features\Auth\Services\AccountSession;
 use App\Features\Auth\Services\EmbeddedBrowser;
-use App\Features\Market\Services\MarketPreference;
+use App\Features\Auth\Services\SignIn;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,16 +30,13 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request, SignIn $signIn): RedirectResponse
     {
-        $request->authenticate();
+        $user = $request->authenticate();
+        $response = $signIn->afterFirstFactor($request, $user, $request->boolean('remember'), 'mot_de_passe');
 
-        $request->session()->regenerate();
-        app(AccountSession::class)->remember($request->session(), $request->user());
-        app(MarketPreference::class)->inheritGuestSelection($request, $request->user());
-
-        return redirect()->intended(route('dashboard', absolute: false))
-            ->with('success', 'Connexion réussie. Bienvenue !');
+        // Pas de « bienvenue » tant que le code de l'application est attendu.
+        return Auth::check() ? $response->with('success', 'Connexion réussie. Bienvenue !') : $response;
     }
 
     /**

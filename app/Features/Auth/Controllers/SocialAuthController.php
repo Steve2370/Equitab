@@ -2,14 +2,12 @@
 
 namespace App\Features\Auth\Controllers;
 
-use App\Features\Auth\Services\AccountSession;
 use App\Features\Auth\Services\EmbeddedBrowser;
+use App\Features\Auth\Services\SignIn;
 use App\Features\Auth\Services\SocialAuthService;
-use App\Features\Market\Services\MarketPreference;
 use App\Http\Controllers\Controller;
 use App\Support\Countries;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -19,6 +17,7 @@ class SocialAuthController extends Controller
 {
     public function __construct(
         private readonly SocialAuthService $socialAuthService,
+        private readonly SignIn $signIn,
     ) {}
 
     /**
@@ -74,12 +73,6 @@ class SocialAuthController extends Controller
             );
         }
 
-        Auth::login($user, remember: true);
-
-        request()->session()->regenerate();
-        app(AccountSession::class)->remember(request()->session(), $user);
-        app(MarketPreference::class)->inheritGuestSelection(request(), $user);
-
-        return redirect()->intended(route('dashboard', absolute: false));
+        return $this->signIn->afterFirstFactor(request(), $user, remember: true, method: $provider);
     }
 }

@@ -438,7 +438,10 @@ function pageFor(url) {
         Object.assign(props, { user: profileUser });
     } else if (url.pathname === "/dashboard/preferences") {
         component = "Dashboard/Preferences";
-        Object.assign(props, { user: preferenceUser });
+        Object.assign(props, {
+            user: preferenceUser,
+            twoFactor: { enabled: false, recoveryCodesLeft: 0 },
+        });
     } else if (url.pathname === "/dashboard/groups/create") {
         component = "Dashboard/Groups/Create";
         Object.assign(props, {
