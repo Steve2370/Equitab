@@ -15,6 +15,7 @@
         "laravel/socialite": "^5.30",
         "laravel/tinker": "^3.0",
         "league/flysystem-aws-s3-v3": "^3.34",
+        "maxmind-db/reader": "^1.12",
         "openspout/openspout": "^5.16",
         "resend/resend-laravel": "^1.4",
         "spatie/laravel-sitemap": "^8.2",

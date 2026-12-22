@@ -76,7 +76,7 @@ import Footer from '@/Components/Footer.vue';
                         Equitab utilise uniquement des cookies essentiels au fonctionnement de la plateforme (session utilisateur, sécurité CSRF). Nous n'utilisons pas de cookies publicitaires ou de suivi comportemental.
                     </p>
                     <p class="text-gray-600 leading-relaxed mt-3">
-                        Pour mesurer la fréquentation, nous comptons les pages vues sans cookie et sans conserver votre adresse IP : chaque visite reçoit une empreinte qui change tous les jours et ne permet pas de vous suivre d'un jour à l'autre. Les signaux « Do Not Track » et « Global Privacy Control » sont respectés. Ces statistiques anonymes sont supprimées après 25 mois.
+                        Pour mesurer la fréquentation, nous comptons les pages vues sans cookie et sans conserver votre adresse IP : chaque visite reçoit une empreinte qui change tous les jours et ne permet pas de vous suivre d'un jour à l'autre. Seul le pays est déduit de votre adresse IP, sur notre serveur, avant qu'elle soit oubliée. Les signaux « Do Not Track » et « Global Privacy Control » sont respectés. Ces statistiques anonymes sont supprimées après 25 mois.
                     </p>
                     <p class="text-gray-600 leading-relaxed mt-3">
                         Pour la sécurité des comptes, les connexions et les actions importantes (création ou départ d'un groupe, paiement, litige) sont journalisées avec l'adresse IP et le type d'appareil. L'adresse IP et l'appareil sont effacés après 90 jours, et le journal après 13 mois. Le contenu des formulaires (mots de passe, identifiants partagés, messages) n'y figure jamais.

@@ -32,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->singleton(\App\Features\Admin\Support\GeoIp::class);
         $this->app->singleton(StripeClient::class, fn () => new StripeClient(config('services.stripe.secret')));
         $this->app->bind(GroupProductGateway::class, StripeGroupProductGateway::class);
         $this->app->bind(OwnerStripeGatewayInterface::class, StripeOwnerGateway::class);

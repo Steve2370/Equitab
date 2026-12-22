@@ -30,3 +30,7 @@ Artisan::command('equitab:purge-insights', function () {
     }
 })->purpose('Applique les durées de conservation du tableau de bord admin');
 Schedule::command('equitab:purge-insights')->dailyAt('03:40');
+
+// Pays des visiteurs quand Cloudflare n'envoie pas CF-IPCountry : base libre
+// DB-IP Lite, publiée au début de chaque mois.
+Schedule::command('equitab:update-geoip')->monthlyOn(3, '04:10');
