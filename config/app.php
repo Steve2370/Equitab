@@ -70,6 +70,9 @@ return [
     // Fuseau des regroupements par heure, jour ou mois du tableau de bord admin.
     'admin_timezone' => env('ADMIN_TIMEZONE', 'America/Toronto'),
 
+    // Base DB-IP Lite des pays (equitab:update-geoip). Vide = storage/app/geoip.
+    'geoip_path' => env('GEOIP_PATH'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

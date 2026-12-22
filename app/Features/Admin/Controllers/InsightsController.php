@@ -3,6 +3,7 @@
 namespace App\Features\Admin\Controllers;
 
 use App\Features\Admin\Services\ActivityLog;
+use App\Features\Admin\Support\GeoIp;
 use App\Features\Admin\Support\Device;
 use App\Features\Admin\Support\Period;
 use App\Features\Admin\Support\Sql;
@@ -58,6 +59,7 @@ class InsightsController extends Controller
             'pages' => $this->topPages($period),
             'sources' => $this->breakdown($period, 'source', 'COUNT(DISTINCT session)', 8),
             'pays' => $this->breakdown($period, 'country', 'COUNT(DISTINCT visitor)', 8),
+            'geoip' => is_file(GeoIp::path()),
             'appareils' => $this->breakdown($period, 'device', 'COUNT(DISTINCT session)', 4),
             'navigateurs' => $this->breakdown($period, 'browser', 'COUNT(DISTINCT session)', 6),
             'live' => $this->liveSummary(),
